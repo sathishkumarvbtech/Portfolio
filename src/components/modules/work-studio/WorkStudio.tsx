@@ -200,7 +200,7 @@ export default function WorkStudio() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-6 lg:pb-10 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-6 lg:pb-10 origin-center will-change-transform"
       >
         <div
           className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-205 h-[44vh] rounded-full bg-blue-mid/18 blur-[120px] pointer-events-none"
