@@ -42,7 +42,7 @@ function NavPillTrack({
         aria-label={isMobile ? "Mobile section navigation" : "Primary navigation"}
         className={`relative flex items-center ${
           isMobile
-            ? "gap-0.5 p-1 overflow-x-auto no-scrollbar"
+            ? "gap-0.5 p-1 overflow-x-auto no-scrollbar touch-pan-x overscroll-x-contain"
             : "gap-1 p-1.5"
         }`}
       >
@@ -94,7 +94,6 @@ function NavPillTrack({
 }
 
 export default function Navigation() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [activeNavId, setActiveNavId] = useState<string>("");
   const [scrollProgress, setScrollProgress] = useState(0);
   const { theme, toggleTheme } = useTheme();
@@ -179,7 +178,6 @@ export default function Navigation() {
   }, [activeNavId, syncPillPositions]);
 
   const handleNav = (selector: string, progressOffset = 0) => {
-    setMobileOpen(false);
     scrollToSection(selector, progressOffset);
   };
 
@@ -189,10 +187,7 @@ export default function Navigation() {
         {/* Left: Brand Wordmark */}
         <button
           type="button"
-          onClick={() => {
-            setMobileOpen(false);
-            scrollToTop();
-          }}
+          onClick={() => scrollToTop()}
           className="pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-nav-bg backdrop-blur-xl border border-border-token text-ink-strong font-serif-display text-[15px] sm:text-lg lg:text-[19px] tracking-tight shadow-[0_8px_30px_rgba(0,0,0,0.14)] hover:border-accent transition-all cursor-pointer shrink-0"
           aria-label="Back to top"
         >
@@ -213,7 +208,7 @@ export default function Navigation() {
           />
         </div>
 
-        {/* Right: Light/Dark Theme Toggle + Resume Link + Mobile Drawer Trigger */}
+        {/* Right: Light/Dark Theme Toggle + Resume Link (hamburger menu icon hidden on mobile since menu bar is inline) */}
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
@@ -261,20 +256,10 @@ export default function Navigation() {
             <span>Resume</span>
             <span aria-hidden="true">↗</span>
           </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-nav-bg backdrop-blur-xl border border-border-token text-ink-strong font-mono text-xs shadow-[0_8px_30px_rgba(0,0,0,0.14)] cursor-pointer"
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          >
-            {mobileOpen ? "×" : "≡"}
-          </button>
         </div>
       </div>
 
-      {/* Mobile & Tablet Active-Tracking Header Nav Strip */}
+      {/* Mobile & Tablet Active-Tracking Header Menu Strip */}
       <div className="lg:hidden mt-2 flex justify-center">
         <NavPillTrack
           variant="mobile"
@@ -286,33 +271,6 @@ export default function Navigation() {
           onSelect={handleNav}
         />
       </div>
-
-      {/* Mobile & Tablet Glass Drawer */}
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="pointer-events-auto lg:hidden mt-2 mx-auto max-w-sm sm:max-w-md rounded-2xl bg-nav-bg backdrop-blur-2xl border border-border-token p-3 flex flex-col gap-1 shadow-2xl"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeNavId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(item.sectionSelector, item.progressOffset)}
-                className={`w-full text-left px-4 py-3 rounded-xl font-mono-label flex items-center justify-between transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-ink-strong text-surface"
-                    : "text-ink-strong hover:bg-ink-strong/8"
-                }`}
-              >
-                <span>{item.label}</span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-blue-main" />}
-              </button>
-            );
-          })}
-        </nav>
-      )}
     </header>
   );
 }

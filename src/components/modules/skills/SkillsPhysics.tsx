@@ -224,8 +224,9 @@ export default function SkillsPhysics() {
       const { x, y } = getLocalCoords(e.clientX, e.clientY);
       const hitIndex = findHitBall(x, y);
 
-      // Keep vertical touch scrolling completely unblocked on mobile
+      // Keep vertical touch scrolling completely unblocked on mobile; ignore empty-space touches
       if (e.pointerType === "touch") {
+        if (hitIndex === -1) return;
         touchState.intent = "pending";
         touchState.startX = x;
         touchState.startY = y;
@@ -519,7 +520,7 @@ export default function SkillsPhysics() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-4 sm:pb-6 origin-center will-change-transform"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
           <div className="space-y-2 sm:space-y-3">

@@ -5,8 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CORE_PROJECTS, SECTION_IDS } from "@/constants";
 import type { CoreProject } from "@/types";
-import { usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
-import { scrollToY } from "@/utils";
+import { useHorizontalSwipe, usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
+import { getScrubLag, scrollToY } from "@/utils";
 import {
   CurvedSectionCap,
   PillButton,
@@ -40,6 +40,11 @@ export default function CoreProjects() {
     const targetProgress = (projectIndex + 0.22) / CORE_PROJECTS.length;
     scrollToY(st.start + (st.end - st.start) * targetProgress, 0.65);
   };
+
+  const swipeHandlers = useHorizontalSwipe({
+    onSwipeLeft: () => jumpToProject(Math.min(CORE_PROJECTS.length - 1, activeProject + 1)),
+    onSwipeRight: () => jumpToProject(Math.max(0, activeProject - 1)),
+  });
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -88,7 +93,7 @@ export default function CoreProjects() {
         start: "top top",
         end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 2.4 : 2.9)}`,
         pin: true,
-        scrub: 0.25,
+        scrub: getScrubLag(),
         anticipatePin: 1,
         onUpdate: (self) => updateStage(self.progress),
       });
@@ -157,7 +162,7 @@ export default function CoreProjects() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-20 lg:pt-24 pb-14 sm:pb-6 lg:pb-8 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-20 lg:pt-24 pb-4 sm:pb-6 lg:pb-8 origin-center will-change-transform"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center justify-between gap-4 shrink-0">
           <div className="flex-1 max-w-md">
@@ -170,7 +175,10 @@ export default function CoreProjects() {
           </div>
         </div>
 
-        <div className="relative z-20 flex-1 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center my-1.5 sm:my-2 min-h-0">
+        <div
+          className="relative z-20 flex-1 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center my-1.5 sm:my-2 min-h-0 touch-pan-y"
+          {...swipeHandlers}
+        >
           {CORE_PROJECTS.map((proj, pIdx) => {
             const isCurrent = pIdx === activeProject;
             const beatToShow = isCurrent ? activeBeat : 0;

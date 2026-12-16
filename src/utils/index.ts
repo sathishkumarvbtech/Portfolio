@@ -1,4 +1,5 @@
 export {
+  getScrubLag,
   getSectionScrollTop,
   ScrollProvider,
   scrollNextStep,

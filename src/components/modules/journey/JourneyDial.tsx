@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { JOURNEY_MILESTONES, SECTION_COLORS, SECTION_IDS } from "@/constants";
 import { usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
+import { getScrubLag } from "@/utils";
 import { CurvedSectionCap, SectionLabel } from "@/components/common";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -67,7 +68,7 @@ export default function JourneyDial() {
         start: "top top",
         end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 2.0 : 2.4)}`,
         pin: true,
-        scrub: 0.25,
+        scrub: getScrubLag(),
         anticipatePin: 1,
         onUpdate: (self) => updateDial(self.progress),
       });
@@ -126,7 +127,7 @@ export default function JourneyDial() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 lg:pb-10 bg-linear-to-b from-surface-blue to-surface-blue-end origin-center will-change-transform transition-colors duration-300"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-6 lg:pb-10 bg-linear-to-b from-surface-blue to-surface-blue-end origin-center will-change-transform transition-colors duration-300"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto space-y-2 sm:space-y-3">
           <SectionLabel

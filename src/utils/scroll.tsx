@@ -127,6 +127,11 @@ export function getSectionScrollTop(sectionSelector: string): number | null {
   return target.getBoundingClientRect().top + window.scrollY;
 }
 
+export function getScrubLag(): number {
+  if (typeof window === "undefined") return 0.2;
+  return window.matchMedia("(pointer: coarse)").matches ? 0.08 : 0.2;
+}
+
 export function useLenis() {
   return useContext(ScrollContext);
 }

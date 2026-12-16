@@ -9,6 +9,7 @@ import {
   SECTION_IDS,
 } from "@/constants";
 import { usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
+import { getScrubLag } from "@/utils";
 import { CurvedSectionCap, SectionLabel } from "@/components/common";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -70,7 +71,7 @@ export default function Recognition() {
         start: "top top",
         end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 1.9 : 2.3)}`,
         pin: true,
-        scrub: 0.25,
+        scrub: getScrubLag(),
         anticipatePin: 1,
         onUpdate: (self) => {
           const nextAch = Math.min(totalAch - 1, Math.floor(self.progress * totalAch));
@@ -149,7 +150,7 @@ export default function Recognition() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-20 lg:pt-24 pb-14 sm:pb-6 lg:pb-10 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-20 lg:pt-24 pb-4 sm:pb-6 lg:pb-10 origin-center will-change-transform"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto space-y-1.5 sm:space-y-3">
           <SectionLabel text="Recognition" />
