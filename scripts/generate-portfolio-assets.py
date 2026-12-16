@@ -254,7 +254,154 @@ def build_og_image():
     print("Saved crisp HQ public/og.jpg (1200x630)")
 
 
+def _make_svg_icon(theme="auto"):
+    """Build crisp geometric SV monogram SVG aligned with Obsidian + Blazer Blue tokens."""
+    if theme == "light":
+        bg = "#f4f4f2"
+        bg2 = "#e7ebf2"
+        ring = "#2f66b8"
+        s_color = "#0a0b0f"
+        v_color = "#2f66b8"
+        dot_color = "#4f88d8"
+        border_col = "rgba(10,11,15,0.14)"
+    else:
+        bg = "#07080c"
+        bg2 = "#11141b"
+        ring = "#84afe5"
+        s_color = "#f4f4f2"
+        v_color = "#84afe5"
+        dot_color = "#8fbaf0"
+        border_col = "rgba(132,175,229,0.28)"
+
+    media_rule = (
+        """
+    @media (prefers-color-scheme: light) {
+      .tile { fill: url(#tileLight); stroke: rgba(10,11,15,0.14); }
+      .letter-s { fill: #0a0b0f; }
+      .letter-v { stroke: #2f66b8; }
+      .brand-dot { fill: #2f66b8; }
+      .accent-arc { stroke: #4f88d8; }
+    }"""
+        if theme == "auto"
+        else ""
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="tileDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{bg2}" />
+      <stop offset="100%" stop-color="{bg}" />
+    </linearGradient>
+    <linearGradient id="tileLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e7ebf2" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a3c4f1" />
+      <stop offset="100%" stop-color="#4f88d8" />
+    </linearGradient>
+  </defs>
+  <style>
+    .tile {{ fill: url(#tileDark); stroke: {border_col}; }}
+    .letter-s {{ fill: {s_color}; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 256px; }}
+    .letter-v {{ stroke: {v_color}; }}
+    .brand-dot {{ fill: {dot_color}; }}
+    .accent-arc {{ stroke: {ring}; }}
+    {media_rule}
+  </style>
+  <rect class="tile" x="20" y="20" width="472" height="472" rx="116" stroke-width="10" />
+  <circle class="accent-arc" cx="256" cy="256" r="204" fill="none" stroke-width="4" stroke-opacity="0.32" />
+  <text class="letter-s" x="150" y="344" text-anchor="middle">S</text>
+  <path class="letter-v" d="M 276 172 L 336 336 L 396 172" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="brand-dot" cx="404" cy="128" r="20" />
+</svg>
+"""
+
+
+def _render_icon_png(size, dark=True):
+    """Render supersampled crisp SV crest icon for favicons and PWA manifests."""
+    hi = 512
+    img = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    bg_fill = (12, 14, 20, 255) if dark else (244, 244, 242, 255)
+    outline_col = (132, 175, 229, 95) if dark else (47, 102, 184, 90)
+    s_col = (244, 244, 242, 255) if dark else (10, 11, 15, 255)
+    v_col = (132, 175, 229, 255) if dark else (47, 102, 184, 255)
+    dot_col = (143, 186, 240, 255) if dark else (79, 136, 216, 255)
+
+    draw.rounded_rectangle([20, 20, 492, 492], radius=116, fill=bg_fill, outline=outline_col, width=14)
+    draw.ellipse([54, 54, 458, 458], outline=outline_col, width=5)
+
+    # Crisp typographic "S" + geometric Blazer Blue "V"
+    f_serif_mark = load_font(FONT_SERIF, 278)
+    draw.text((88, 104), "S", fill=s_col, font=f_serif_mark)
+
+    # Thick geometric V polyline with rounded joints
+    v_pts = [(282, 170), (344, 344), (406, 170)]
+    draw.line(v_pts, fill=v_col, width=42, joint="curve")
+    for px, py in v_pts:
+        r = 21
+        draw.ellipse([px - r, py - r, px + r, py + r], fill=v_col)
+
+    # Signature Blazer Blue status dot
+    draw.ellipse([388, 98, 434, 144], fill=dot_col)
+
+    if size == hi:
+        return img
+    return img.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def build_brand_icons():
+    """Generate bespoke SVG, PNG, ICO, and Apple touch icons in app/ and public/."""
+    app_dir = os.path.join(ROOT, "src", "app")
+
+    svg_targets = {
+        os.path.join(app_dir, "icon.svg"): "auto",
+        os.path.join(PUBLIC, "favicon.svg"): "auto",
+        os.path.join(PUBLIC, "icon.svg"): "auto",
+        os.path.join(PUBLIC, "icon-dark.svg"): "dark",
+        os.path.join(PUBLIC, "icon-light.svg"): "light",
+    }
+    for path, mode in svg_targets.items():
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(_make_svg_icon(mode))
+
+    dark_512 = _render_icon_png(512, dark=True)
+    dark_192 = _render_icon_png(192, dark=True)
+    dark_180 = _render_icon_png(180, dark=True)
+    dark_32 = _render_icon_png(32, dark=True)
+
+    light_512 = _render_icon_png(512, dark=False)
+    light_192 = _render_icon_png(192, dark=False)
+    light_32 = _render_icon_png(32, dark=False)
+
+    dark_512.save(os.path.join(PUBLIC, "icon-512.png"))
+    dark_512.save(os.path.join(PUBLIC, "icon-dark-512.png"))
+    dark_192.save(os.path.join(PUBLIC, "icon-192.png"))
+    dark_192.save(os.path.join(PUBLIC, "icon-dark-192.png"))
+    dark_180.save(os.path.join(PUBLIC, "apple-touch-icon.png"))
+    dark_180.save(os.path.join(app_dir, "apple-icon.png"))
+
+    dark_32.save(os.path.join(app_dir, "icon.png"))
+    dark_32.save(os.path.join(PUBLIC, "icon.png"))
+    dark_32.save(os.path.join(PUBLIC, "favicon.png"))
+    dark_32.save(os.path.join(PUBLIC, "icon-dark.png"))
+    dark_32.save(os.path.join(PUBLIC, "icon-dark-32.png"))
+
+    light_512.save(os.path.join(PUBLIC, "icon-light-512.png"))
+    light_192.save(os.path.join(PUBLIC, "icon-light-192.png"))
+    light_32.save(os.path.join(PUBLIC, "icon-light.png"))
+    light_32.save(os.path.join(PUBLIC, "icon-light-32.png"))
+
+    for ico_path in (os.path.join(app_dir, "favicon.ico"), os.path.join(PUBLIC, "favicon.ico")):
+        dark_512.save(ico_path, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
+
+    print("Saved crisp brand SV favicons, PNGs, ICOs, and Apple touch icons.")
+
+
 if __name__ == "__main__":
     build_project_videos()
     build_og_image()
+    build_brand_icons()
     print("All HQ assets built successfully.")

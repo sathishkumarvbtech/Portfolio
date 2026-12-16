@@ -10,32 +10,59 @@ import { ScrollProvider, ThemeProvider } from "@/utils";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sathishkumarv.dev"),
-  title: "Sathishkumar V — Senior Software Engineer",
+  alternates: {
+    canonical: "/",
+  },
+  title: {
+    default: "Sathishkumar V — Senior Software Engineer & Software Development Services",
+    template: "%s | Sathishkumar V",
+  },
+  applicationName: "Sathishkumar V Portfolio & Software Services",
   description:
-    "Senior Software Engineer available for full-time roles and freelance services: Next.js, React.js, TypeScript, Node.js, Express.js, NestJS, Python, FastAPI, MongoDB, MySQL, DSA, Agentic AI, and DevOps.",
-  authors: [{ name: "Sathishkumar V" }],
+    "Senior Software Engineer delivering full-stack software engineering & development services: custom web apps, business websites, Next.js, React.js, TypeScript, Node.js, Express.js, NestJS, Python, FastAPI APIs, MongoDB, MySQL, DSA, Agentic AI, and DevOps CI/CD.",
+  authors: [{ name: "Sathishkumar V", url: "https://sathishkumarv.dev" }],
+  creator: "Sathishkumar V",
+  publisher: "Sathishkumar V",
+  category: "Software Engineering & Development Services",
+  classification: "Software Development Services, Full-Stack Engineering, Web & API Consulting",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   keywords: [
     "Sathishkumar V",
     "Senior Software Engineer",
+    "Software Engineering Services",
+    "Software Development Services",
+    "Software Development Department Services",
+    "Full-Stack Web App Development",
+    "Website Development Services",
+    "Custom Web Application Development",
+    "Backend & REST API Development Services",
     "Freelance Software Engineer",
-    "Next.js",
-    "React.js",
-    "Node.js",
-    "Express.js",
-    "NestJS",
-    "Python",
-    "FastAPI",
-    "MongoDB",
-    "MySQL",
+    "Next.js Developer",
+    "React.js Developer",
+    "TypeScript Engineer",
+    "Node.js Express.js NestJS Developer",
+    "Python FastAPI Backend Developer",
+    "MongoDB & MySQL Database Architect",
     "Data Structures & Algorithms",
-    "Agentic AI",
-    "DevOps",
-    "Web Apps & APIs",
+    "Agentic AI Development Services",
+    "DevOps & CI/CD Cloud Services",
+    "Software Engineer Dubai UAE",
+    "Hire Senior Software Engineer",
   ],
   openGraph: {
-    title: "Sathishkumar V — Senior Software Engineer",
+    title: "Sathishkumar V — Senior Software Engineer & Software Development Services",
     description:
-      "Senior Software Engineer for hiring teams & freelance clients—building Next.js/React web apps, websites, NestJS & FastAPI APIs, MongoDB/MySQL, Agentic AI, and DevOps.",
+      "Hiring & freelance software development services: Next.js & React web applications, websites, NestJS & FastAPI APIs, MongoDB/MySQL, DSA, Agentic AI, and DevOps.",
     url: "https://sathishkumarv.dev",
     siteName: "Sathishkumar V",
     images: [
@@ -51,19 +78,138 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sathishkumar V — Senior Software Engineer",
+    title: "Sathishkumar V — Senior Software Engineer & Software Development Services",
     description:
-      "Senior Software Engineer for hiring teams & freelance clients—web apps, websites, NestJS & FastAPI APIs, Agentic AI, and DevOps.",
+      "Full-stack engineering, custom web apps, websites, NestJS & FastAPI APIs, Agentic AI, and DevOps services.",
     images: ["/og.jpg"],
   },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icon-dark-32.png", type: "image/png" },
-      { url: "/favicon.ico" },
+      { url: "/icon-dark-32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: dark)" },
+      { url: "/icon-light-32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon.ico", sizes: "48x48" },
     ],
-    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+};
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sathishkumarv.dev/#website",
+      url: "https://sathishkumarv.dev",
+      name: "Sathishkumar V — Senior Software Engineer & Software Development Services",
+      description:
+        "Portfolio and software engineering service offerings for full-time hiring teams and freelance clients globally.",
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sathishkumarv.dev/#person",
+      name: "Sathishkumar V",
+      url: "https://sathishkumarv.dev",
+      image: "https://sathishkumarv.dev/og.jpg",
+      email: "mailto:contact@sathishkumarv.dev",
+      jobTitle: "Senior Software Engineer",
+      worksFor: {
+        "@type": "Organization",
+        name: "Cloudgate Host Solution",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "K.S.R. Institute for Engineering and Technology",
+      },
+      sameAs: ["https://linkedin.com/in/sathishkumar-v-5537b8148"],
+      knowsAbout: [
+        "Next.js",
+        "React.js",
+        "TypeScript",
+        "JavaScript ES6+",
+        "Tailwind CSS",
+        "Ant Design",
+        "Node.js",
+        "Express.js",
+        "NestJS",
+        "Python",
+        "FastAPI",
+        "MongoDB",
+        "MySQL",
+        "Data Structures and Algorithms",
+        "Agentic AI",
+        "DevOps",
+        "CI/CD",
+        "RESTful APIs",
+        "Microservices",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://sathishkumarv.dev/#service",
+      name: "Sathishkumar V — Software Engineering & Development Services",
+      url: "https://sathishkumarv.dev",
+      image: "https://sathishkumarv.dev/og.jpg",
+      email: "contact@sathishkumarv.dev",
+      provider: { "@id": "https://sathishkumarv.dev/#person" },
+      serviceType: [
+        "Software Engineering Services",
+        "Custom Web Application Development",
+        "Website Design & Development",
+        "API & Backend Development",
+        "Agentic AI Automation",
+        "DevOps & Cloud Deployment",
+      ],
+      areaServed: ["Global", "United Arab Emirates", "India", "Remote"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Software Engineering & Freelance Development Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Custom Web Application Development",
+              description: "End-to-end Next.js, React.js & TypeScript web apps built for production scale.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Business & Marketing Website Development",
+              description: "Fast SSR/SSG SEO-ready responsive websites engineered for Core Web Vitals.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Backend & RESTful API Engineering",
+              description: "Scalable Node.js, Express.js, NestJS, Python & FastAPI APIs with MongoDB and MySQL.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Agentic AI & Workflow Automation",
+              description: "Intelligent AI agent workflows, tool integration, and automated pipelines.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "DevOps & CI/CD Cloud Engineering",
+              description: "Automated deployment pipelines, performance optimization, and reliable hosting.",
+            },
+          },
+        ],
+      },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -87,6 +233,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var m=localStorage.getItem('portfolio-theme-mode');if(m==='light'||m==='dark'){var r=document.documentElement;r.setAttribute('data-theme',m);r.classList.toggle('dark',m==='dark');r.classList.toggle('light',m==='light');}}catch(e){}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
       </head>
       <body className="antialiased">
