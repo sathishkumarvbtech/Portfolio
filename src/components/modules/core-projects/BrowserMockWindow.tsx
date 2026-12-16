@@ -27,7 +27,7 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
         </span>
       </div>
 
-      <div className="p-3 sm:p-5 lg:p-6 min-h-34 sm:min-h-56 lg:min-h-72.5 flex flex-col justify-between gap-2 sm:gap-3.5 lg:gap-4 bg-surface-elevated light:bg-white-pure transition-colors duration-300">
+      <div className="p-2.5 sm:p-5 lg:p-6 min-h-30 sm:min-h-56 lg:min-h-72.5 flex flex-col justify-between gap-2 sm:gap-3.5 lg:gap-4 bg-surface-elevated light:bg-white-pure transition-colors duration-300">
         {project.mockType === "lms" && (
           <>
             <div className="flex items-center justify-between">

@@ -74,7 +74,7 @@ export default function Hero() {
     <section
       id={SECTION_IDS.hero}
       ref={sectionRef}
-      className="relative z-10 h-screen min-h-160 w-full bg-surface overflow-hidden transition-colors duration-300"
+      className="relative z-10 h-dvh min-h-160 w-full bg-surface overflow-hidden transition-colors duration-300"
       aria-label="Hero"
     >
       <div
@@ -112,7 +112,7 @@ export default function Hero() {
           aria-hidden="true"
         />
 
-        <div className="relative z-30 h-full max-w-360 2xl:max-w-400 mx-auto px-4 sm:px-8 lg:px-10 pt-20 sm:pt-24 pb-6 sm:pb-10 lg:pb-12 flex flex-col justify-end md:justify-between pointer-events-none">
+        <div className="relative z-30 h-full max-w-360 2xl:max-w-400 mx-auto px-4 sm:px-8 lg:px-10 pt-20 sm:pt-24 pb-16 sm:pb-14 lg:pb-12 flex flex-col justify-end md:justify-between pointer-events-none">
           <div className="hidden md:block" />
 
           <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 md:gap-6 lg:gap-8">

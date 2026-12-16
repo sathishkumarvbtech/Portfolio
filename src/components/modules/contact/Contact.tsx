@@ -57,7 +57,7 @@ export default function Contact() {
   return (
     <section
       id={SECTION_IDS.contact}
-      className="relative z-80 w-full min-h-screen bg-surface text-ink overflow-visible flex flex-col justify-between px-5 sm:px-10 pt-24 pb-10 transition-colors duration-300"
+      className="relative z-80 w-full min-h-dvh bg-surface text-ink overflow-visible flex flex-col justify-between px-5 sm:px-10 pt-24 pb-10 transition-colors duration-300"
       aria-label="Contact"
     >
       <CurvedSectionCap fill="var(--surface-primary)" />

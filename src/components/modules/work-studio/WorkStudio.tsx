@@ -39,6 +39,14 @@ export default function WorkStudio() {
     });
   }, [activeIndex, reducedMotion]);
 
+  const stepFilm = (delta: number) => {
+    const nextIdx = Math.max(0, Math.min(WORK_FILMS.length - 1, activeIndex + delta));
+    if (nextIdx === activeIndex || !scrollTriggerRef.current) return;
+    const st = scrollTriggerRef.current;
+    const targetProgress = nextIdx / (WORK_FILMS.length - 1);
+    scrollToY(st.start + (st.end - st.start) * targetProgress, 0.85);
+  };
+
   const handleCardClick = (film: WorkFilm, idx: number) => {
     if (idx === activeIndex || !scrollTriggerRef.current) {
       setLightboxFilm(film);
@@ -180,14 +188,14 @@ export default function WorkStudio() {
     <section
       id={SECTION_IDS.work}
       ref={sectionRef}
-      className="relative z-30 w-full h-screen bg-surface text-ink overflow-visible transition-colors duration-300"
+      className="relative z-30 w-full h-dvh bg-surface text-ink overflow-visible transition-colors duration-300"
       aria-label="Selected work studio"
     >
       <CurvedSectionCap fill="var(--surface-primary)" />
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-6 lg:pb-10 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 lg:pb-10 origin-center will-change-transform"
       >
         <div
           className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-205 h-[44vh] rounded-full bg-blue-mid/18 blur-[120px] pointer-events-none"
@@ -205,10 +213,32 @@ export default function WorkStudio() {
             <p className="font-mono-label text-ink-muted">Now screening</p>
           </div>
 
-          <div className="font-serif-display tabular-nums-display text-3xl sm:text-5xl lg:text-6xl leading-none tracking-tight text-ink-strong">
-            <span>{currentFilm.index}</span>
-            <span className="text-accent mx-2">/</span>
-            <span className="text-ink-muted">08</span>
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => stepFilm(-1)}
+                disabled={activeIndex === 0}
+                aria-label="Previous work film"
+                className="w-8 h-8 rounded-full border border-border-token bg-surface-elevated/85 flex items-center justify-center font-mono text-xs text-ink-strong hover:border-accent hover:text-accent disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={() => stepFilm(1)}
+                disabled={activeIndex === WORK_FILMS.length - 1}
+                aria-label="Next work film"
+                className="w-8 h-8 rounded-full border border-border-token bg-surface-elevated/85 flex items-center justify-center font-mono text-xs text-ink-strong hover:border-accent hover:text-accent disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              >
+                ›
+              </button>
+            </div>
+            <div className="font-serif-display tabular-nums-display text-3xl sm:text-5xl lg:text-6xl leading-none tracking-tight text-ink-strong">
+              <span>{currentFilm.index}</span>
+              <span className="text-accent mx-2">/</span>
+              <span className="text-ink-muted">08</span>
+            </div>
           </div>
         </div>
 

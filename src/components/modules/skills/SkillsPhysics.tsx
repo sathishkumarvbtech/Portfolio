@@ -61,7 +61,7 @@ export default function SkillsPhysics() {
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: () => `+=${window.innerHeight * 0.95}`,
+        end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 0.35 : 0.85)}`,
         pin: true,
         anticipatePin: 1,
         onEnter: () => {
@@ -97,10 +97,44 @@ export default function SkillsPhysics() {
     const arena = arenaRef.current;
     if (!arena) return;
 
+    let lastWidth = 0;
+    let lastHeight = 0;
+
+    const applyBodyLayout = (b: BallBody, idx: number) => {
+      const el = ballElsRef.current[idx];
+      if (!el) return;
+      const longestWord = Math.max(...b.name.split(/\s+/).map((word) => word.length), 1);
+      const maxWordPx = (b.r * 1.62) / (longestWord * 0.58);
+      const radiusPx = b.r * 0.25;
+      const fontPx = Math.max(7.5, Math.min(14.5, radiusPx, maxWordPx));
+      el.style.width = `${b.r * 2}px`;
+      el.style.height = `${b.r * 2}px`;
+      el.style.fontSize = `${fontPx.toFixed(1)}px`;
+      el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
+    };
+
     const initBodies = () => {
       const w = arena.clientWidth;
       const h = arena.clientHeight;
       if (w <= 0 || h <= 0) return;
+
+      // Ignore minor height changes (e.g. mobile URL bar collapsing while scrolling)
+      if (
+        bodiesRef.current.length > 0 &&
+        w === lastWidth &&
+        Math.abs(h - lastHeight) < 140
+      ) {
+        lastHeight = h;
+        bodiesRef.current.forEach((b, idx) => {
+          b.x = Math.max(b.r, Math.min(w - b.r, b.x));
+          b.y = Math.min(h - b.r, b.y);
+          applyBodyLayout(b, idx);
+        });
+        return;
+      }
+
+      lastWidth = w;
+      lastHeight = h;
 
       const count = SKILLS_BALLS.length;
       const fillRatio = w < 640 ? 0.34 : w >= 1440 ? 0.44 : 0.42;
@@ -135,18 +169,7 @@ export default function SkillsPhysics() {
         };
       });
 
-      bodiesRef.current.forEach((b, idx) => {
-        const el = ballElsRef.current[idx];
-        if (!el) return;
-        const longestWord = Math.max(...b.name.split(/\s+/).map((word) => word.length), 1);
-        const maxWordPx = (b.r * 1.62) / (longestWord * 0.58);
-        const radiusPx = b.r * 0.25;
-        const fontPx = Math.max(7.5, Math.min(14.5, radiusPx, maxWordPx));
-        el.style.width = `${b.r * 2}px`;
-        el.style.height = `${b.r * 2}px`;
-        el.style.fontSize = `${fontPx.toFixed(1)}px`;
-        el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
-      });
+      bodiesRef.current.forEach(applyBodyLayout);
     };
 
     initBodies();
@@ -172,33 +195,87 @@ export default function SkillsPhysics() {
       dragIndex: -1,
     };
 
+    const touchState = {
+      intent: "none" as "none" | "pending" | "drag",
+      startX: 0,
+      startY: 0,
+      hitIndex: -1,
+    };
+
     const getLocalCoords = (clientX: number, clientY: number) => {
       const rect = arena.getBoundingClientRect();
       return { x: clientX - rect.left, y: clientY - rect.top };
     };
 
-    const onPointerDown = (e: PointerEvent) => {
-      const { x, y } = getLocalCoords(e.clientX, e.clientY);
+    const findHitBall = (x: number, y: number) => {
       const bodies = bodiesRef.current;
       for (let i = bodies.length - 1; i >= 0; i--) {
         const b = bodies[i];
         const dx = x - b.x;
         const dy = y - b.y;
         if (dx * dx + dy * dy <= b.r * b.r) {
-          pointer.dragIndex = i;
-          pointer.x = x;
-          pointer.y = y;
-          pointer.prevX = x;
-          pointer.prevY = y;
-          pointer.active = true;
-          arena.setPointerCapture?.(e.pointerId);
-          break;
+          return i;
         }
+      }
+      return -1;
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      const { x, y } = getLocalCoords(e.clientX, e.clientY);
+      const hitIndex = findHitBall(x, y);
+
+      // Keep vertical touch scrolling completely unblocked on mobile
+      if (e.pointerType === "touch") {
+        touchState.intent = "pending";
+        touchState.startX = x;
+        touchState.startY = y;
+        touchState.hitIndex = hitIndex;
+        pointer.x = x;
+        pointer.y = y;
+        pointer.prevX = x;
+        pointer.prevY = y;
+        return;
+      }
+
+      if (hitIndex !== -1) {
+        pointer.dragIndex = hitIndex;
+        pointer.x = x;
+        pointer.y = y;
+        pointer.prevX = x;
+        pointer.prevY = y;
+        pointer.active = true;
+        arena.setPointerCapture?.(e.pointerId);
       }
     };
 
     const onPointerMove = (e: PointerEvent) => {
       const { x, y } = getLocalCoords(e.clientX, e.clientY);
+
+      if (e.pointerType === "touch") {
+        if (touchState.intent === "pending") {
+          const dx = x - touchState.startX;
+          const dy = y - touchState.startY;
+          if (Math.hypot(dx, dy) > 8) {
+            if (Math.abs(dy) >= Math.abs(dx)) {
+              // Vertical scroll gesture — yield completely to browser pan-y
+              touchState.intent = "none";
+              touchState.hitIndex = -1;
+              pointer.dragIndex = -1;
+              pointer.active = false;
+              return;
+            }
+            if (touchState.hitIndex !== -1) {
+              touchState.intent = "drag";
+              pointer.dragIndex = touchState.hitIndex;
+              pointer.active = true;
+            } else {
+              touchState.intent = "none";
+            }
+          }
+        }
+        if (touchState.intent !== "drag") return;
+      }
+
       pointer.vx = (x - pointer.x) * 45;
       pointer.vy = (y - pointer.y) * 45;
       pointer.prevX = pointer.x;
@@ -209,6 +286,21 @@ export default function SkillsPhysics() {
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        if (touchState.intent === "pending" && touchState.hitIndex !== -1) {
+          const tapped = bodiesRef.current[touchState.hitIndex];
+          if (tapped) {
+            tapped.vy = -460;
+            tapped.vx += (Math.random() - 0.5) * 260;
+          }
+        }
+        touchState.intent = "none";
+        touchState.hitIndex = -1;
+        pointer.dragIndex = -1;
+        pointer.active = false;
+        return;
+      }
+
       if (pointer.dragIndex !== -1) {
         const b = bodiesRef.current[pointer.dragIndex];
         if (b) {
@@ -221,6 +313,8 @@ export default function SkillsPhysics() {
     };
 
     const onPointerLeave = () => {
+      touchState.intent = "none";
+      touchState.hitIndex = -1;
       pointer.active = false;
       pointer.dragIndex = -1;
     };
@@ -418,14 +512,14 @@ export default function SkillsPhysics() {
     <section
       id={SECTION_IDS.skills}
       ref={sectionRef}
-      className="relative z-50 w-full h-screen bg-surface-skills text-ink overflow-visible transition-colors duration-300"
+      className="relative z-50 w-full h-dvh bg-surface-skills text-ink overflow-visible transition-colors duration-300"
       aria-label="Skills"
     >
       <CurvedSectionCap fill="var(--surface-skills)" />
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-4 sm:pb-6 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 origin-center will-change-transform"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
           <div className="space-y-2 sm:space-y-3">
@@ -455,14 +549,14 @@ export default function SkillsPhysics() {
               </span>
             </div>
             <p className="font-mono-label text-[9.5px]! sm:text-[11px]! text-accent">
-              Push them around, or pick one up
+              Tap or drag them · Scroll to continue
             </p>
           </div>
         </div>
 
         <div
           ref={arenaRef}
-          className="relative flex-1 max-w-340 2xl:max-w-400 w-full mx-auto mt-2 sm:mt-4 select-none touch-none overflow-hidden"
+          className="relative flex-1 max-w-340 2xl:max-w-400 w-full mx-auto mt-2 sm:mt-4 select-none touch-pan-y overflow-hidden"
         >
           {SKILLS_BALLS.map((skill, idx) => (
             <div

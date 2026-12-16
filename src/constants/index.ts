@@ -1,4 +1,4 @@
-export { NAV_ITEMS } from "./navigation";
+export { NAV_ITEMS, SCROLL_SECTIONS } from "./navigation";
 export {
   ABOUT_COPY,
   ABOUT_FACTS,

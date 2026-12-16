@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { NAV_ITEMS, PROFILE, SECTION_IDS } from "@/constants";
-import { scrollToSection, scrollToTop, useTheme } from "@/utils";
+import { getSectionScrollTop, scrollToSection, scrollToTop, useTheme } from "@/utils";
 
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,13 +25,8 @@ export default function Navigation() {
       const y = window.scrollY + window.innerHeight * 0.35;
       let current = "";
       for (const item of ordered) {
-        const el = document.querySelector(item.selector) as HTMLElement | null;
-        if (!el) continue;
-        const spacer = el.closest(".pin-spacer") as HTMLElement | null;
-        const top = spacer
-          ? spacer.getBoundingClientRect().top + window.scrollY
-          : el.getBoundingClientRect().top + window.scrollY;
-        if (y >= top) {
+        const top = getSectionScrollTop(item.selector);
+        if (top !== null && y >= top) {
           current = item.navId;
         }
       }

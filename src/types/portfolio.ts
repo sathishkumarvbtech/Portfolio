@@ -23,6 +23,14 @@ export interface NavItem {
   progressOffset?: number;
 }
 
+export interface ScrollSectionMeta {
+  id: string;
+  label: string;
+  scrollHint: string;
+  sectionSelector: string;
+  progressOffset: number;
+}
+
 export interface CounterMetric {
   id: string;
   position: "top-left" | "top-right" | "bottom-left" | "bottom-right";

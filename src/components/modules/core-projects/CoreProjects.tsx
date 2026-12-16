@@ -150,14 +150,14 @@ export default function CoreProjects() {
     <section
       id={SECTION_IDS.coreProjects}
       ref={sectionRef}
-      className="relative z-40 w-full h-screen bg-surface text-ink overflow-visible transition-colors duration-300"
+      className="relative z-40 w-full h-dvh bg-surface text-ink overflow-visible transition-colors duration-300"
       aria-label="Core projects"
     >
       <CurvedSectionCap fill="var(--surface-primary)" />
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-16 sm:pt-20 lg:pt-24 pb-4 sm:pb-6 lg:pb-8 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-6 lg:pb-8 origin-center will-change-transform"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center justify-between gap-4 shrink-0">
           <div className="flex-1 max-w-md">

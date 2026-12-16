@@ -8,6 +8,7 @@ export type {
   NavItem,
   ProfileData,
   RecognitionAchievement,
+  ScrollSectionMeta,
   SkillBallItem,
   WorkFilm,
 } from "./portfolio";

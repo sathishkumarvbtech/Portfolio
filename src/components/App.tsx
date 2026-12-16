@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PageLoader } from "./common";
+import { PageLoader, ScrollActivityIndicator } from "./common";
 import {
   Contact,
   CoreProjects,
@@ -32,6 +32,7 @@ export default function App() {
     <main className="relative w-full bg-surface text-ink transition-colors duration-300">
       <PageLoader />
       <Navigation />
+      <ScrollActivityIndicator />
       <Hero />
       <WhyDoorAbout />
       <WorkStudio />

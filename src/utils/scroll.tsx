@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenisInstanceRef: Lenis | null = null;
 
@@ -102,6 +103,26 @@ export function scrollToSection(sectionSelector: string, progressOffset = 0) {
 
 export function scrollToTop() {
   scrollToY(0, 1.4);
+}
+
+/**
+ * Scroll down smoothly by a fraction of the viewport height (clamped to page max).
+ */
+export function scrollNextStep(viewportRatio = 0.72) {
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const nextY = Math.min(maxScroll, window.scrollY + window.innerHeight * viewportRatio);
+  scrollToY(nextY, 0.9);
+}
+
+/**
+ * Resolve the document top Y of a section, accounting for GSAP's `.pin-spacer` wrapper.
+ */
+export function getSectionScrollTop(sectionSelector: string): number | null {
+  const el = document.querySelector(sectionSelector) as HTMLElement | null;
+  if (!el) return null;
+  const spacer = el.closest(".pin-spacer") as HTMLElement | null;
+  const target = spacer ?? el;
+  return target.getBoundingClientRect().top + window.scrollY;
 }
 
 export function useLenis() {
