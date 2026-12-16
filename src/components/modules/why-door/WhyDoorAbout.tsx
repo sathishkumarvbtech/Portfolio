@@ -222,7 +222,7 @@ export default function WhyDoorAbout() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6">
               {WHY_COUNTERS.map((c) => (
                 <div key={c.id} className="p-5 rounded-2xl bg-blue-deep/60 border border-white/20">
-                  <div className="font-serif-display text-4xl">
+                  <div className="font-serif-display tabular-nums-display text-4xl">
                     {c.decimals > 0 ? c.target.toFixed(c.decimals) : c.target}
                     {c.suffix}
                   </div>
@@ -232,7 +232,7 @@ export default function WhyDoorAbout() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white-text text-black-ink p-6 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div className="rounded-3xl bg-white-text light:bg-white-pure text-black-ink p-6 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-5 flex flex-col items-center gap-3">
               <div className="w-64 sm:w-72 h-80 sm:h-96 rounded-t-full overflow-hidden bg-black-ink border border-black-ink/15 flex items-end justify-center">
                 <Image
@@ -346,7 +346,7 @@ export default function WhyDoorAbout() {
                 key={metric.id}
                 className={`why-counter-item absolute ${posClasses[metric.position]} opacity-0`}
               >
-                <div className="font-serif-display text-3xl sm:text-5xl md:text-6xl leading-none text-white-pure">
+                <div className="font-serif-display tabular-nums-display text-3xl sm:text-5xl md:text-6xl leading-none text-white-pure">
                   <span
                     ref={(el) => {
                       counterNumsRef.current[idx] = el;
@@ -364,14 +364,14 @@ export default function WhyDoorAbout() {
         </div>
 
         <div
-          className="door-shell relative z-30 overflow-hidden shadow-[0_30px_90px_rgba(7,8,12,0.48)] border border-white/25 bg-white-text"
+          className="door-shell relative z-30 overflow-hidden shadow-[0_30px_90px_rgba(7,8,12,0.48)] border border-white/25 bg-white-text light:bg-white-pure"
           style={{
             width: "100vw",
             height: "100vh",
             perspective: "1400px",
           }}
         >
-          <div className="about-interior absolute inset-0 w-full h-full bg-white-text text-black-ink flex items-center justify-center opacity-0 overflow-y-auto">
+          <div className="about-interior absolute inset-0 w-full h-full bg-white-text light:bg-white-pure text-black-ink flex items-center justify-center opacity-0 overflow-y-auto">
             <div className="w-full max-w-7xl mx-auto px-5 sm:px-10 pt-20 pb-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-12 items-center">
               <div className="md:col-span-5 flex flex-col items-center gap-2 sm:gap-3">
                 <div className="w-36 h-44 sm:w-64 sm:h-80 md:w-80 md:h-105 rounded-t-full rounded-b-2xl overflow-hidden bg-linear-to-b from-blue-deep via-blue-mid to-black-ink border border-black-ink/15 shadow-xl flex items-end justify-center relative">
@@ -397,13 +397,13 @@ export default function WhyDoorAbout() {
                   className="text-black-ink/75"
                 />
 
-                <h2 className="font-serif-display text-2xl sm:text-4xl lg:text-[46px] leading-[1.08] tracking-[-0.015em] text-black-ink">
+                <h2 className="font-serif-display text-[clamp(1.6rem,3.2vw,2.9rem)] leading-[1.08] tracking-[-0.02em] text-black-ink">
                   {ABOUT_COPY.statementStart}
                   <span className="italic text-blue-deep">{ABOUT_COPY.statementHighlight}</span>
                   {ABOUT_COPY.statementEnd}
                 </h2>
 
-                <p className="text-xs sm:text-base text-black-ink/75 leading-relaxed max-w-2xl">
+                <p className="text-xs sm:text-base text-black-ink/75 leading-[1.62] max-w-2xl">
                   {ABOUT_COPY.paragraph}
                 </p>
 
@@ -448,7 +448,7 @@ export default function WhyDoorAbout() {
         </div>
 
         <div
-          className="why-dark-exit-veil absolute inset-0 bg-black-page opacity-0 pointer-events-none z-50"
+          className="why-dark-exit-veil absolute inset-0 bg-surface opacity-0 pointer-events-none z-50"
           aria-hidden="true"
         />
       </div>

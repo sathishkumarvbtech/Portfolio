@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CORE_PROJECTS, SECTION_COLORS, SECTION_IDS } from "@/constants";
+import { CORE_PROJECTS, SECTION_IDS } from "@/constants";
 import type { CoreProject } from "@/types";
 import { usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
 import { scrollToY } from "@/utils";
@@ -107,10 +107,10 @@ export default function CoreProjects() {
       <section
         id={SECTION_IDS.coreProjects}
         ref={sectionRef}
-        className="relative z-40 w-full bg-black-page text-white-text py-24"
+        className="relative z-40 w-full bg-surface text-ink py-24 transition-colors duration-300"
         aria-label="Core projects"
       >
-        <CurvedSectionCap fill={SECTION_COLORS.blackPage} />
+        <CurvedSectionCap fill="var(--surface-primary)" />
         <div className="max-w-340 mx-auto px-5 sm:px-10 space-y-20">
           <SectionLabel text="Core projects" />
           {CORE_PROJECTS.map((proj) => (
@@ -119,20 +119,20 @@ export default function CoreProjects() {
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
             >
               <div className="lg:col-span-6 order-2 lg:order-1 space-y-5">
-                <div className="font-mono-label text-blue-main">{proj.kind}</div>
+                <div className="font-mono-label text-accent">{proj.kind}</div>
                 <h3 className="font-serif-display text-5xl sm:text-7xl leading-none text-gradient-blue">
                   {proj.title}
                 </h3>
-                <p className="font-serif-display italic text-xl text-blue-main">{proj.hook}</p>
+                <p className="font-serif-display italic text-xl text-accent">{proj.hook}</p>
                 <div className="space-y-3">
                   {proj.beats.map((b) => (
                     <div key={b.label}>
-                      <div className="font-mono-label text-white-dim">{b.label}</div>
-                      <p className="text-[17px] text-white-text/90 mt-1">{b.text}</p>
+                      <div className="font-mono-label text-ink-muted">{b.label}</div>
+                      <p className="text-[17px] text-ink/90 mt-1">{b.text}</p>
                     </div>
                   ))}
                 </div>
-                <div className="font-mono-label text-white-dim">
+                <div className="font-mono-label text-ink-muted">
                   {proj.stack.join(" · ")}
                 </div>
               </div>
@@ -150,10 +150,10 @@ export default function CoreProjects() {
     <section
       id={SECTION_IDS.coreProjects}
       ref={sectionRef}
-      className="relative z-40 w-full h-screen bg-black-page text-white-text overflow-visible"
+      className="relative z-40 w-full h-screen bg-surface text-ink overflow-visible transition-colors duration-300"
       aria-label="Core projects"
     >
-      <CurvedSectionCap fill={SECTION_COLORS.blackPage} />
+      <CurvedSectionCap fill="var(--surface-primary)" />
 
       <div
         ref={stageRef}
@@ -163,10 +163,10 @@ export default function CoreProjects() {
           <div className="flex-1 max-w-md">
             <SectionLabel text="Core projects" />
           </div>
-          <div className="font-serif-display text-2xl sm:text-5xl leading-none text-white-text">
+          <div className="font-serif-display tabular-nums-display text-2xl sm:text-5xl leading-none text-ink-strong">
             <span>{currentProject.index}</span>
-            <span className="text-blue-main mx-1.5">/</span>
-            <span className="text-white-dim">03</span>
+            <span className="text-accent mx-1.5">/</span>
+            <span className="text-ink-muted">03</span>
           </div>
         </div>
 
@@ -186,21 +186,21 @@ export default function CoreProjects() {
               >
                 <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
                   <div className="lg:col-span-6 order-2 lg:order-1 space-y-2.5 sm:space-y-4">
-                    <div className="font-mono-label text-blue-main">{proj.kind}</div>
+                    <div className="font-mono-label text-accent">{proj.kind}</div>
 
-                    <h3 className="font-serif-display text-[32px] sm:text-[58px] lg:text-[82px] leading-[0.95] tracking-[-0.02em] text-gradient-blue">
+                    <h3 className="font-serif-display text-[clamp(2rem,4.8vw,5.15rem)] leading-[0.95] tracking-[-0.025em] text-gradient-blue">
                       {proj.title}
                     </h3>
 
-                    <p className="font-serif-display italic text-base sm:text-2xl text-blue-main leading-snug">
+                    <p className="font-serif-display italic text-base sm:text-2xl text-accent leading-snug">
                       {proj.hook}
                     </p>
 
                     <div className="pt-0.5 space-y-1.5 sm:space-y-3 min-h-19 sm:min-h-27">
-                      <div className="font-mono-label text-white-dim">
+                      <div className="font-mono-label text-ink-muted">
                         {currentBeat.label}
                       </div>
-                      <p className="text-sm sm:text-[18px] leading-relaxed text-white-text/95 transition-opacity duration-300">
+                      <p className="text-sm sm:text-[18px] leading-[1.58] text-ink/95 transition-opacity duration-300">
                         {currentBeat.text}
                       </p>
 
@@ -210,15 +210,15 @@ export default function CoreProjects() {
                             key={b}
                             className={`h-1.5 rounded-full transition-all duration-300 ${
                               b === beatToShow
-                                ? "w-7 bg-blue-main"
-                                : "w-1.5 bg-white/25"
+                                ? "w-7 bg-accent"
+                                : "w-1.5 bg-ink-strong/25"
                             }`}
                           />
                         ))}
                       </div>
                     </div>
 
-                    <div className="font-mono-label text-white-dim leading-relaxed line-clamp-2 sm:line-clamp-none">
+                    <div className="font-mono-label text-ink-muted leading-relaxed line-clamp-2 sm:line-clamp-none">
                       {proj.stack.join(" · ")}
                     </div>
 
@@ -234,7 +234,7 @@ export default function CoreProjects() {
 
                   <div className="lg:col-span-6 order-1 lg:order-2 relative">
                     <div
-                      className="absolute -inset-6 rounded-3xl bg-blue-mid/28 blur-[64px] pointer-events-none"
+                      className="absolute -inset-6 rounded-3xl bg-blue-mid/25 blur-[64px] pointer-events-none"
                       aria-hidden="true"
                     />
                     <BrowserMockWindow project={proj} beatIndex={beatToShow} />
@@ -254,10 +254,10 @@ export default function CoreProjects() {
                 type="button"
                 onClick={() => jumpToProject(idx)}
                 className={`inline-flex items-center gap-2 font-mono-label transition-colors cursor-pointer ${
-                  isActive ? "text-white-pure" : "text-white-dim hover:text-white-text"
+                  isActive ? "text-ink-strong" : "text-ink-muted hover:text-ink"
                 }`}
               >
-                <span className={isActive ? "text-blue-main" : "text-white-dim/70"}>
+                <span className={isActive ? "text-accent" : "text-ink-muted/70"}>
                   {proj.index}
                 </span>
                 <span>{proj.tabLabel}</span>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SECTION_COLORS, SECTION_IDS, WORK_FILMS } from "@/constants";
+import { SECTION_IDS, WORK_FILMS } from "@/constants";
 import type { WorkFilm } from "@/types";
 import { useIsMobile, usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
 import { scrollToY } from "@/utils";
@@ -125,17 +125,17 @@ export default function WorkStudio() {
       <section
         id={SECTION_IDS.work}
         ref={sectionRef}
-        className="relative z-30 w-full bg-black-page text-white-text py-24"
+        className="relative z-30 w-full bg-surface text-ink py-24 transition-colors duration-300"
         aria-label="Selected work"
       >
-        <CurvedSectionCap fill={SECTION_COLORS.blackPage} />
+        <CurvedSectionCap fill="var(--surface-primary)" />
         <div className="max-w-330 mx-auto px-5 sm:px-10 space-y-10">
           <SectionLabel text="Selected work" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {WORK_FILMS.map((film) => (
               <div
                 key={film.id}
-                className="rounded-2xl bg-black-panel border border-white/10 overflow-hidden p-5 space-y-4"
+                className="rounded-2xl bg-surface-elevated border border-border-token overflow-hidden p-5 space-y-4"
               >
                 <Image
                   src={film.poster}
@@ -145,16 +145,16 @@ export default function WorkStudio() {
                   unoptimized
                   className="w-full aspect-video object-cover rounded-xl"
                 />
-                <div className="flex items-center justify-between font-mono-label text-blue-main">
+                <div className="flex items-center justify-between font-mono-label text-accent">
                   <span>{film.kind}</span>
-                  <span>{film.index} / 08</span>
+                  <span className="tabular-nums-display">{film.index} / 08</span>
                 </div>
-                <h3 className="font-serif-display text-3xl">{film.title}</h3>
-                <p className="text-sm text-white-dim">{film.summary}</p>
+                <h3 className="font-serif-display text-3xl text-ink-strong">{film.title}</h3>
+                <p className="text-sm text-ink-muted">{film.summary}</p>
                 <button
                   type="button"
                   onClick={() => setLightboxFilm(film)}
-                  className="font-mono-label text-white-text hover:text-blue-main cursor-pointer"
+                  className="font-mono-label text-ink hover:text-accent cursor-pointer"
                 >
                   Watch full screen ↗
                 </button>
@@ -180,10 +180,10 @@ export default function WorkStudio() {
     <section
       id={SECTION_IDS.work}
       ref={sectionRef}
-      className="relative z-30 w-full h-screen bg-black-page text-white-text overflow-visible"
+      className="relative z-30 w-full h-screen bg-surface text-ink overflow-visible transition-colors duration-300"
       aria-label="Selected work studio"
     >
-      <CurvedSectionCap fill={SECTION_COLORS.blackPage} />
+      <CurvedSectionCap fill="var(--surface-primary)" />
 
       <div
         ref={stageRef}
@@ -195,20 +195,20 @@ export default function WorkStudio() {
         />
 
         <div
-          className="absolute inset-x-0 bottom-0 h-[36vh] bg-linear-to-b from-black-panel/40 via-black-ink/85 to-black-page border-t border-white/6 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-[36vh] bg-linear-to-b from-surface-elevated/45 via-surface/85 to-surface border-t border-border-token pointer-events-none"
           aria-hidden="true"
         />
 
         <div className="relative z-20 max-w-340 w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-3 max-w-md">
             <SectionLabel text="Selected work" />
-            <p className="font-mono-label text-white-dim">Now screening</p>
+            <p className="font-mono-label text-ink-muted">Now screening</p>
           </div>
 
-          <div className="font-serif-display text-4xl sm:text-6xl leading-none tracking-tight text-white-text">
+          <div className="font-serif-display tabular-nums-display text-4xl sm:text-6xl leading-none tracking-tight text-ink-strong">
             <span>{currentFilm.index}</span>
-            <span className="text-blue-main mx-2">/</span>
-            <span className="text-white-dim">08</span>
+            <span className="text-accent mx-2">/</span>
+            <span className="text-ink-muted">08</span>
           </div>
         </div>
 
@@ -230,7 +230,7 @@ export default function WorkStudio() {
                 className="absolute w-[76vw] sm:w-[54vw] max-w-150 aspect-video cursor-pointer will-change-transform group"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/15 bg-black-panel shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+                <div className="relative w-full h-full rounded-xl overflow-hidden border border-border-token bg-black-panel shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
                   <video
                     ref={(el) => {
                       videoRefs.current[idx] = el;
@@ -247,7 +247,7 @@ export default function WorkStudio() {
                 </div>
 
                 <div
-                  className="studio-reflection hidden sm:block absolute left-0 right-0 top-[102%] h-[42%] rounded-xl overflow-hidden pointer-events-none opacity-60"
+                  className="studio-reflection hidden sm:block absolute left-0 right-0 top-[102%] h-[42%] rounded-xl overflow-hidden pointer-events-none opacity-55"
                   aria-hidden="true"
                 >
                   <Image
@@ -266,17 +266,17 @@ export default function WorkStudio() {
 
         <div className="relative z-20 max-w-340 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="font-mono-label text-blue-main">{currentFilm.kind}</div>
-            <h3 className="font-serif-display text-3xl sm:text-4xl leading-tight text-white-pure">
+            <div className="font-mono-label text-accent">{currentFilm.kind}</div>
+            <h3 className="font-serif-display text-3xl sm:text-4xl leading-tight text-ink-strong">
               {currentFilm.title}
             </h3>
-            <p className="text-sm sm:text-base text-white-dim">{currentFilm.summary}</p>
+            <p className="text-sm sm:text-base text-ink-muted">{currentFilm.summary}</p>
           </div>
 
           <button
             type="button"
             onClick={() => setLightboxFilm(currentFilm)}
-            className="self-start md:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 bg-black-panel/80 font-mono-label text-white-text hover:border-blue-main hover:text-blue-main transition-colors cursor-pointer"
+            className="self-start md:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border-token bg-surface-elevated/85 font-mono-label text-ink-strong hover:border-accent hover:text-accent transition-colors cursor-pointer"
           >
             <span>Watch full screen</span>
             <span aria-hidden="true">↗</span>

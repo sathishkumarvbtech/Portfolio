@@ -8,12 +8,11 @@ interface BrowserMockWindowProps {
 }
 
 /**
- * White browser window (monochrome/blue dots, URL pill) with a live product mock
- * that progressively builds itself to match each beat (0 -> problem, 1 -> built, 2 -> result).
+ * High-contrast browser window with progressive product mocks synced to each project beat.
  */
 export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWindowProps) {
   return (
-    <div className="relative rounded-2xl bg-white-pure text-black-ink shadow-[0_32px_80px_rgba(0,0,0,0.65)] overflow-hidden">
+    <div className="relative rounded-2xl bg-white-pure text-black-ink border border-black-ink/12 shadow-[0_32px_80px_rgba(0,0,0,0.45)] light:shadow-[0_24px_64px_rgba(10,11,15,0.16)] overflow-hidden">
       <div className="px-4 py-3 bg-white-text border-b border-black-ink/10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="w-2.5 h-2.5 rounded-full bg-black-ink/30" />
@@ -82,7 +81,7 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
                   ? "Optimistic UI + Query invalidation active"
                   : "Concurrent module states synchronized"}
               </span>
-              <span className="font-serif-display text-lg text-white-pure">
+              <span className="font-serif-display tabular-nums-display text-lg text-white-pure">
                 {beatIndex === 0 ? "32%" : beatIndex === 1 ? "74%" : "100%"}
               </span>
             </div>
@@ -167,13 +166,13 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3.5 rounded-xl bg-white-text border border-black-ink/10">
                 <div className="font-mono text-[9px] text-black-ink/55">PAGE LOAD REDUCTION</div>
-                <div className="font-serif-display text-3xl text-blue-deep mt-1">
+                <div className="font-serif-display tabular-nums-display text-3xl text-blue-deep mt-1">
                   {beatIndex === 0 ? "Baseline" : beatIndex === 1 ? "~22%" : "~35%"}
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-white-text border border-black-ink/10">
                 <div className="font-mono text-[9px] text-black-ink/55">API LATENCY CUT</div>
-                <div className="font-serif-display text-3xl text-black-ink mt-1">
+                <div className="font-serif-display tabular-nums-display text-3xl text-black-ink mt-1">
                   {beatIndex === 0 ? "Queue" : beatIndex === 1 ? "Caching" : "~30%"}
                 </div>
               </div>

@@ -11,7 +11,7 @@ export default function SectionLabel({
   text,
   className = "",
   lineColor,
-  dotColor = "#84afe5",
+  dotColor = "var(--accent-blue)",
 }: SectionLabelProps) {
   return (
     <div className={`section-label ${className}`}>

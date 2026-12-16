@@ -6,7 +6,7 @@ import "@fontsource/space-mono/400.css";
 import "@fontsource/space-mono/700.css";
 import "@fontsource/mrs-saint-delafield/400.css";
 import "./globals.css";
-import { ScrollProvider } from "@/utils";
+import { ScrollProvider, ThemeProvider } from "@/utils";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sathishkumarv.dev"),
@@ -60,7 +60,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080c",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07080c" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f4f2" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -71,9 +74,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" className="dark" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var m=localStorage.getItem('portfolio-theme-mode');if(m==='light'||m==='dark'){var r=document.documentElement;r.setAttribute('data-theme',m);r.classList.toggle('dark',m==='dark');r.classList.toggle('light',m==='light');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="antialiased">
-        <ScrollProvider>{children}</ScrollProvider>
+        <ThemeProvider>
+          <ScrollProvider>{children}</ScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

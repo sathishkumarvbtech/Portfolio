@@ -28,7 +28,7 @@ export default function App() {
   }, []);
 
   return (
-    <main className="relative w-full bg-black-page text-white-text">
+    <main className="relative w-full bg-surface text-ink transition-colors duration-300">
       <Navigation />
       <Hero />
       <WhyDoorAbout />

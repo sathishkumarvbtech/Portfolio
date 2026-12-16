@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
-  /* Strict 3-family palette: Black, White, Blazer Blue */
+  /* Static strict 3-family palette tokens */
   --color-black-page: #07080c;
   --color-black-ink: #0a0b0f;
   --color-black-panel: #11141b;
@@ -16,6 +19,19 @@
   --color-blue-mid: #4f88d8;
   --color-blue-deep: #2f66b8;
 
+  /* Semantic theme-aware surface & ink tokens */
+  --color-surface: var(--surface-primary);
+  --color-surface-elevated: var(--surface-panel);
+  --color-surface-contrast: var(--surface-contrast);
+  --color-surface-skills: var(--surface-skills);
+  --color-ink: var(--ink-primary);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-blue);
+  --color-accent-bright: var(--accent-blue-bright);
+  --color-nav-bg: var(--nav-surface);
+  --color-border-token: var(--border-subtle);
+
   /* Self-hosted Fontsource font families */
   --font-serif-display: "Newsreader Variable", Georgia, serif;
   --font-sans-body: "Inter Tight Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -23,27 +39,70 @@
   --font-script-sig: "Mrs Saint Delafield", cursive;
 }
 
+:root,
+:root[data-theme="dark"] {
+  --surface-primary: #07080c;
+  --surface-secondary: #0a0b0f;
+  --surface-panel: #11141b;
+  --surface-contrast: #f4f4f2;
+  --surface-skills: #ffffff;
+  --ink-primary: #f4f4f2;
+  --ink-strong: #ffffff;
+  --ink-muted: #9a9ca3;
+  --accent-blue: #84afe5;
+  --accent-blue-bright: #8fbaf0;
+  --nav-surface: rgba(7, 8, 12, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --title-gradient: linear-gradient(135deg, #ffffff 0%, #a3c4f1 55%, #84afe5 100%);
+  --hero-vignette:
+    radial-gradient(ellipse 68% 64% at 52% 48%, rgba(7, 8, 12, 0.14) 0%, rgba(7, 8, 12, 0.72) 68%, rgba(7, 8, 12, 0.96) 100%),
+    linear-gradient(180deg, rgba(7, 8, 12, 0.75) 0%, rgba(7, 8, 12, 0.08) 28%, rgba(7, 8, 12, 0.15) 68%, rgba(7, 8, 12, 0.92) 100%);
+}
+
+:root[data-theme="light"] {
+  --surface-primary: #f4f4f2;
+  --surface-secondary: #ffffff;
+  --surface-panel: #e7ebf2;
+  --surface-contrast: #0a0b0f;
+  --surface-skills: #0a0b0f;
+  --ink-primary: #0a0b0f;
+  --ink-strong: #07080c;
+  --ink-muted: #4b5263;
+  --accent-blue: #2f66b8;
+  --accent-blue-bright: #4f88d8;
+  --nav-surface: rgba(255, 255, 255, 0.84);
+  --border-subtle: rgba(10, 11, 15, 0.14);
+  --title-gradient: linear-gradient(135deg, #07080c 0%, #2f66b8 60%, #4f88d8 100%);
+  --hero-vignette:
+    radial-gradient(ellipse 68% 64% at 52% 48%, rgba(244, 244, 242, 0.05) 0%, rgba(244, 244, 242, 0.55) 68%, rgba(244, 244, 242, 0.92) 100%),
+    linear-gradient(180deg, rgba(244, 244, 242, 0.65) 0%, rgba(244, 244, 242, 0.05) 28%, rgba(244, 244, 242, 0.12) 68%, rgba(244, 244, 242, 0.9) 100%);
+}
+
 @layer base {
   html {
-    background-color: var(--color-black-page);
-    color: var(--color-white-text);
+    background-color: var(--surface-primary);
+    color: var(--ink-primary);
     font-family: var(--font-sans-body);
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   body {
-    background-color: var(--color-black-page);
-    color: var(--color-white-text);
+    background-color: var(--surface-primary);
+    color: var(--ink-primary);
     font-family: var(--font-sans-body);
     overflow-x: clip;
     margin: 0;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   ::selection {
-    background-color: var(--color-blue-main);
-    color: var(--color-black-ink);
+    background-color: var(--accent-blue);
+    color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,6 +115,7 @@
 /* Tailwind v4 @utility definitions */
 @utility font-serif-display {
   font-family: var(--font-serif-display);
+  font-feature-settings: "liga" 1, "kern" 1;
 }
 
 @utility font-sans-body {
@@ -65,6 +125,7 @@
 @utility font-mono-label {
   font-family: var(--font-mono-label);
   font-size: 11px;
+  line-height: 1.25;
   text-transform: uppercase;
   letter-spacing: 0.2em;
 }
@@ -73,16 +134,18 @@
   font-family: var(--font-script-sig);
 }
 
+@utility tabular-nums-display {
+  font-variant-numeric: tabular-nums;
+}
+
 @utility hero-shade {
-  background:
-    radial-gradient(ellipse 68% 64% at 52% 48%, rgba(7, 8, 12, 0.14) 0%, rgba(7, 8, 12, 0.72) 68%, rgba(7, 8, 12, 0.96) 100%),
-    linear-gradient(180deg, rgba(7, 8, 12, 0.75) 0%, rgba(7, 8, 12, 0.08) 28%, rgba(7, 8, 12, 0.15) 68%, rgba(7, 8, 12, 0.92) 100%);
+  background: var(--hero-vignette);
 }
 
 @utility why-outline-text {
   font-family: var(--font-serif-display);
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
 }
 
 @utility grid-4col-overlay {
@@ -102,14 +165,13 @@
 }
 
 @utility text-gradient-blue {
-  background: linear-gradient(135deg, #ffffff 0%, #a3c4f1 55%, #84afe5 100%);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @layer components {
-  /* Standard section label: 4px blue dot before + Space Mono uppercase + thin hairline after */
   .section-label {
     display: flex;
     align-items: center;
@@ -126,7 +188,7 @@
     width: 4px;
     height: 4px;
     border-radius: 9999px;
-    background-color: var(--color-blue-main);
+    background-color: var(--accent-blue);
     flex-shrink: 0;
   }
 

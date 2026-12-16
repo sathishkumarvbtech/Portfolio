@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SECTION_COLORS, SECTION_IDS, SKILLS_BALLS } from "@/constants";
+import { SECTION_IDS, SKILLS_BALLS } from "@/constants";
 import { usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
 import { CurvedSectionCap, SectionLabel } from "@/components/common";
 
@@ -69,15 +69,9 @@ export default function SkillsPhysics() {
             triggerDropFromAbove();
           }
         },
-        onEnterBack: () => {
-          setIsVisible(true);
-        },
-        onLeave: () => {
-          setIsVisible(false);
-        },
-        onLeaveBack: () => {
-          setIsVisible(false);
-        },
+        onEnterBack: () => setIsVisible(true),
+        onLeave: () => setIsVisible(false),
+        onLeaveBack: () => setIsVisible(false),
       });
     }, section);
 
@@ -372,12 +366,12 @@ export default function SkillsPhysics() {
 
   const getBallClasses = (tone: "black" | "blue" | "white") => {
     if (tone === "black") {
-      return "bg-linear-to-br from-[#232732] via-black-ink to-[#050608] text-white-text shadow-[inset_0_4px_10px_rgba(255,255,255,0.22),0_10px_24px_rgba(7,8,12,0.28)]";
+      return "bg-linear-to-br from-[#232732] via-black-ink to-[#050608] text-white-text border border-white/12 shadow-[inset_0_4px_10px_rgba(255,255,255,0.22),0_10px_24px_rgba(7,8,12,0.32)]";
     }
     if (tone === "blue") {
-      return "bg-linear-to-br from-blue-light via-blue-main to-blue-mid text-black-ink shadow-[inset_0_4px_10px_rgba(255,255,255,0.55),0_10px_24px_rgba(47,102,184,0.24)]";
+      return "bg-linear-to-br from-blue-light via-blue-main to-blue-mid text-black-ink shadow-[inset_0_4px_10px_rgba(255,255,255,0.55),0_10px_24px_rgba(47,102,184,0.28)]";
     }
-    return "bg-linear-to-br from-white-pure to-[#eceef2] text-black-ink border border-black-ink/20 shadow-[inset_0_4px_10px_rgba(255,255,255,0.9),0_8px_20px_rgba(7,8,12,0.1)]";
+    return "bg-linear-to-br from-white-pure to-[#eceef2] text-black-ink border border-black-ink/20 shadow-[inset_0_4px_10px_rgba(255,255,255,0.9),0_8px_20px_rgba(7,8,12,0.12)]";
   };
 
   if (reducedMotion) {
@@ -385,18 +379,14 @@ export default function SkillsPhysics() {
       <section
         id={SECTION_IDS.skills}
         ref={sectionRef}
-        className="relative z-50 w-full bg-white-pure text-black-ink py-24"
+        className="relative z-50 w-full bg-surface-skills text-black-ink light:text-white-text py-24 transition-colors duration-300"
         aria-label="Skills"
       >
-        <CurvedSectionCap fill={SECTION_COLORS.whitePure} />
+        <CurvedSectionCap fill="var(--surface-skills)" />
         <div className="max-w-340 mx-auto px-5 sm:px-10 space-y-10">
-          <SectionLabel
-            text="Skills"
-            dotColor={SECTION_COLORS.blueDeep}
-            lineColor={SECTION_COLORS.blackInk}
-          />
+          <SectionLabel text="Skills" />
           <h2 className="font-serif-display text-4xl sm:text-6xl">
-            The stack, <span className="italic text-blue-deep">in your hands</span>
+            The stack, <span className="italic text-blue-deep light:text-blue-main">in your hands</span>
           </h2>
           <div className="flex flex-wrap gap-3">
             {SKILLS_BALLS.map((skill) => (
@@ -419,10 +409,10 @@ export default function SkillsPhysics() {
     <section
       id={SECTION_IDS.skills}
       ref={sectionRef}
-      className="relative z-50 w-full h-screen bg-white-pure text-black-ink overflow-visible"
+      className="relative z-50 w-full h-screen bg-surface-skills text-black-ink light:text-white-text overflow-visible transition-colors duration-300"
       aria-label="Skills"
     >
-      <CurvedSectionCap fill={SECTION_COLORS.whitePure} />
+      <CurvedSectionCap fill="var(--surface-skills)" />
 
       <div
         ref={stageRef}
@@ -432,19 +422,18 @@ export default function SkillsPhysics() {
           <div className="space-y-3">
             <SectionLabel
               text="Skills"
-              dotColor={SECTION_COLORS.blueDeep}
-              lineColor={SECTION_COLORS.blackInk}
-              className="text-black-ink/75"
+              className="text-black-ink/75 light:text-white-text/75"
             />
-            <h2 className="font-serif-display text-4xl sm:text-6xl leading-[1.02] tracking-tight text-black-ink">
-              The stack, <span className="italic text-blue-deep">in your hands</span>
+            <h2 className="font-serif-display text-[clamp(2.2rem,4.4vw,3.75rem)] leading-[1.02] tracking-tight text-black-ink light:text-white-pure">
+              The stack,{" "}
+              <span className="italic text-blue-deep light:text-blue-main">in your hands</span>
             </h2>
           </div>
 
           <div className="flex flex-col sm:items-end gap-2">
-            <div className="flex flex-wrap items-center gap-4 font-mono-label text-black-ink/70">
+            <div className="flex flex-wrap items-center gap-4 font-mono-label text-black-ink/70 light:text-white-text/75">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-black-ink" />
+                <span className="w-2.5 h-2.5 rounded-full bg-black-ink border border-white/25" />
                 <span>Core & Backend</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -456,7 +445,7 @@ export default function SkillsPhysics() {
                 <span>Security & Tools</span>
               </span>
             </div>
-            <p className="font-mono-label text-blue-deep">
+            <p className="font-mono-label text-blue-deep light:text-blue-main">
               Push them around, or pick one up
             </p>
           </div>

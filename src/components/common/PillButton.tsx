@@ -3,20 +3,20 @@
 interface PillButtonProps {
   label: string;
   onClick: () => void;
-  arrowTone?: "black" | "blue";
+  arrowTone?: "ink" | "blue";
   size?: "md" | "lg";
 }
 
 /**
- * Reusable white pill button with a round dark or blazer-blue arrow badge.
+ * Reusable high-contrast pill button with a round ink or blazer-blue arrow badge.
  */
 export default function PillButton({
   label,
   onClick,
-  arrowTone = "black",
+  arrowTone = "ink",
   size = "lg",
 }: PillButtonProps) {
-  const arrowBg = arrowTone === "blue" ? "bg-blue-mid" : "bg-black-ink";
+  const arrowBg = arrowTone === "blue" ? "bg-blue-mid text-white-pure" : "bg-surface text-ink-strong";
   const padClasses =
     size === "md"
       ? "gap-2.5 pl-4 pr-1.5 py-1.5 sm:pl-5 sm:pr-2 sm:py-2"
@@ -28,13 +28,13 @@ export default function PillButton({
     <button
       type="button"
       onClick={onClick}
-      className={`group inline-flex items-center rounded-full bg-white-pure text-black-ink shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white-text transition-all cursor-pointer ${padClasses}`}
+      className={`group inline-flex items-center rounded-full bg-ink-strong text-surface shadow-[0_12px_32px_rgba(0,0,0,0.28)] hover:opacity-90 transition-all cursor-pointer ${padClasses}`}
     >
       <span className={`font-serif-display leading-none tracking-tight ${textClasses}`}>
         {label}
       </span>
       <span
-        className={`rounded-full text-white-pure flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${arrowBg} ${badgeClasses}`}
+        className={`rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${arrowBg} ${badgeClasses}`}
         aria-hidden="true"
       >
         ↗

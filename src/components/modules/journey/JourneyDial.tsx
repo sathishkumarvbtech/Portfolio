@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const START_YEAR = 2017;
 const END_YEAR = 2027;
 const TOTAL_SPAN = END_YEAR - START_YEAR;
+const roundCoord = (value: number) => Math.round(value * 100) / 100;
 
 export default function JourneyDial() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -25,7 +26,7 @@ export default function JourneyDial() {
   useSinkOnNextSection(stageRef, `#${SECTION_IDS.recognition}`, reducedMotion);
 
   const radius = 175;
-  const circumference = 2 * Math.PI * radius;
+  const circumference = roundCoord(2 * Math.PI * radius);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -43,7 +44,6 @@ export default function JourneyDial() {
       const nearest = Math.round(floatIdx);
       setActiveIndex((prev) => (prev === nearest ? prev : nearest));
 
-      // Interpolate directly between milestone yearMarkers so the black hand points straight at the active year tick
       const yearLow = JOURNEY_MILESTONES[low].yearMarker;
       const yearHigh = JOURNEY_MILESTONES[high].yearMarker;
       const interpolatedYear = yearLow + (yearHigh - yearLow) * frac;
@@ -135,7 +135,7 @@ export default function JourneyDial() {
             lineColor={SECTION_COLORS.whitePure}
             className="text-white-pure/85"
           />
-          <h2 className="font-serif-display text-4xl sm:text-6xl leading-none text-black-ink">
+          <h2 className="font-serif-display text-[clamp(2.2rem,4.4vw,3.75rem)] leading-none text-black-ink">
             Education and <span className="italic text-white-pure">experience</span>
           </h2>
         </div>
@@ -170,12 +170,12 @@ export default function JourneyDial() {
                 {years.map((yr, idx) => {
                   const angleDeg = (idx / TOTAL_SPAN) * 330 - 90;
                   const rad = (angleDeg * Math.PI) / 180;
-                  const x1 = 230 + Math.cos(rad) * (radius - 8);
-                  const y1 = 230 + Math.sin(rad) * (radius - 8);
-                  const x2 = 230 + Math.cos(rad) * (radius + 8);
-                  const y2 = 230 + Math.sin(rad) * (radius + 8);
-                  const lx = 230 + Math.cos(rad) * (radius + 28);
-                  const ly = 230 + Math.sin(rad) * (radius + 28);
+                  const x1 = roundCoord(230 + Math.cos(rad) * (radius - 8));
+                  const y1 = roundCoord(230 + Math.sin(rad) * (radius - 8));
+                  const x2 = roundCoord(230 + Math.cos(rad) * (radius + 8));
+                  const y2 = roundCoord(230 + Math.sin(rad) * (radius + 8));
+                  const lx = roundCoord(230 + Math.cos(rad) * (radius + 28));
+                  const ly = roundCoord(230 + Math.sin(rad) * (radius + 28));
                   const label = yr === END_YEAR ? "NEXT" : String(yr);
 
                   return (
@@ -205,10 +205,10 @@ export default function JourneyDial() {
                         [0.25, 0.5, 0.75].map((q) => {
                           const qDeg = ((idx + q) / TOTAL_SPAN) * 330 - 90;
                           const qRad = (qDeg * Math.PI) / 180;
-                          const qx1 = 230 + Math.cos(qRad) * (radius - 3);
-                          const qy1 = 230 + Math.sin(qRad) * (radius - 3);
-                          const qx2 = 230 + Math.cos(qRad) * (radius + 3);
-                          const qy2 = 230 + Math.sin(qRad) * (radius + 3);
+                          const qx1 = roundCoord(230 + Math.cos(qRad) * (radius - 3));
+                          const qy1 = roundCoord(230 + Math.sin(qRad) * (radius - 3));
+                          const qx2 = roundCoord(230 + Math.cos(qRad) * (radius + 3));
+                          const qy2 = roundCoord(230 + Math.sin(qRad) * (radius + 3));
                           return (
                             <line
                               key={q}
@@ -240,7 +240,7 @@ export default function JourneyDial() {
               </svg>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="font-serif-display text-5xl sm:text-7xl leading-none text-white-pure drop-shadow-sm">
+                <span className="font-serif-display tabular-nums-display text-5xl sm:text-7xl leading-none text-white-pure drop-shadow-sm">
                   {current.displayYear}
                 </span>
               </div>
@@ -258,7 +258,7 @@ export default function JourneyDial() {
               {current.place}
             </div>
 
-            <p className="text-base sm:text-lg text-white-text/95 leading-relaxed pt-1">
+            <p className="text-base sm:text-lg text-white-text/95 leading-[1.6] pt-1">
               {current.summary}
             </p>
 

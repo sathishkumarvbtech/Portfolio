@@ -3,11 +3,13 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { WORK_FILMS } from "@/constants";
+import type { ThemeMode } from "@/utils";
 
 interface HeroRingCanvasProps {
   isActive: boolean;
   isMobile: boolean;
   reducedMotion: boolean;
+  theme: ThemeMode;
 }
 
 /**
@@ -18,9 +20,11 @@ export default function HeroRingCanvas({
   isActive,
   isMobile,
   reducedMotion,
+  theme,
 }: HeroRingCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videosRef = useRef<HTMLVideoElement[]>([]);
+  const materialsRef = useRef<THREE.MeshBasicMaterial[]>([]);
   const isActiveRef = useRef(isActive);
 
   useEffect(() => {
@@ -40,6 +44,15 @@ export default function HeroRingCanvas({
       }
     });
   }, [isActive, reducedMotion]);
+
+  // Adjust screen opacity/tint cleanly when switching between Dark and Light mode
+  useEffect(() => {
+    materialsRef.current.forEach((mat) => {
+      mat.opacity = theme === "light" ? 0.36 : 0.56;
+      mat.color.set(theme === "light" ? "#9cb6da" : "#b8c8df");
+      mat.needsUpdate = true;
+    });
+  }, [theme]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -86,7 +99,7 @@ export default function HeroRingCanvas({
     const createdVideos: HTMLVideoElement[] = [];
     const createdTextures: THREE.Texture[] = [];
     const createdGeos: THREE.BufferGeometry[] = [];
-    const createdMats: THREE.Material[] = [];
+    const createdMats: THREE.MeshBasicMaterial[] = [];
 
     const texLoader = new THREE.TextureLoader();
 
@@ -152,6 +165,7 @@ export default function HeroRingCanvas({
     });
 
     videosRef.current = createdVideos;
+    materialsRef.current = createdMats;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -192,6 +206,7 @@ export default function HeroRingCanvas({
         v.load();
       });
       videosRef.current = [];
+      materialsRef.current = [];
       createdTextures.forEach((t) => t.dispose());
       createdGeos.forEach((g) => g.dispose());
       createdMats.forEach((m) => m.dispose());

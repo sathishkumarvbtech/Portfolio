@@ -73,11 +73,11 @@ export const ABOUT_COPY = {
 
 export const ABOUT_FACTS: AboutFact[] = [
   { label: "Based in", value: "Dubai, UAE" },
-  { label: "Studying", value: "B.Tech IT · K.S.R. Institute for Engineering and Technology" },
-  { label: "Batch", value: "2017 – 2021" },
-  { label: "CGPA", value: "7.34" },
-  { label: "Currently Working", value: "Cloudgate Host Solution" },
-  { label: "Focus", value: "Next.js, React & MERN" },
+  { label: "Current role", value: "Cloudgate Host Solution" },
+  { label: "Experience", value: "4+ Years · Production" },
+  { label: "Education", value: "B.Tech IT · K.S.R. Institute" },
+  { label: "Graduated", value: "2017 – 2021 · CGPA 7.34" },
+  { label: "Core focus", value: "Next.js, React & MERN" },
 ];
 
 export const WORK_FILMS: WorkFilm[] = [
