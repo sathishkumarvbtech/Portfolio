@@ -61,7 +61,7 @@ export default function SkillsPhysics() {
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 0.35 : 0.85)}`,
+        end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 0.25 : 0.5)}`,
         pin: true,
         anticipatePin: 1,
         onEnter: () => {
@@ -519,7 +519,7 @@ export default function SkillsPhysics() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 origin-center will-change-transform"
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
           <div className="space-y-2 sm:space-y-3">

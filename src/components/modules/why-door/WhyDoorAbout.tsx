@@ -46,9 +46,9 @@ export default function WhyDoorAbout() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${window.innerHeight * 4.8}`,
+          end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 2.5 : 3.1)}`,
           pin: true,
-          scrub: 0.7,
+          scrub: 0.25,
           anticipatePin: 1,
         },
       });
@@ -342,8 +342,8 @@ export default function WhyDoorAbout() {
         <div className="absolute inset-0 max-w-360 2xl:max-w-400 mx-auto pointer-events-none z-20 p-4 sm:p-8 lg:p-10">
           {WHY_COUNTERS.map((metric, idx) => {
             const posClasses: Record<string, string> = {
-              "top-left": "top-16 sm:top-24 left-4 sm:left-10 lg:left-12 text-left",
-              "top-right": "top-16 sm:top-24 right-4 sm:right-10 lg:right-12 text-right",
+              "top-left": "top-24 sm:top-24 left-4 sm:left-10 lg:left-12 text-left",
+              "top-right": "top-24 sm:top-24 right-4 sm:right-10 lg:right-12 text-right",
               "bottom-left": "bottom-14 sm:bottom-16 lg:bottom-20 left-4 sm:left-10 lg:left-12 text-left",
               "bottom-right": "bottom-14 sm:bottom-16 lg:bottom-20 right-4 sm:right-10 lg:right-12 text-right",
             };
@@ -378,7 +378,7 @@ export default function WhyDoorAbout() {
           }}
         >
           <div className="about-interior absolute inset-0 w-full h-full bg-surface-about text-ink flex justify-center opacity-0 overflow-y-auto transition-colors duration-300">
-            <div className="my-auto w-full max-w-7xl 2xl:max-w-380 mx-auto px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 pb-16 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
+            <div className="my-auto w-full max-w-7xl 2xl:max-w-380 mx-auto px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 pb-16 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
               <div className="md:col-span-5 flex flex-col items-center gap-2 sm:gap-3">
                 <div className="w-28 h-36 sm:w-52 sm:h-68 md:w-64 md:h-84 lg:w-80 lg:h-105 2xl:w-92 2xl:h-116 rounded-t-full rounded-b-2xl overflow-hidden bg-linear-to-b from-surface-blue via-surface-blue-end to-black-ink border border-border-token shadow-xl flex items-end justify-center relative">
                   <Image

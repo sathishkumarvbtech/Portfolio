@@ -44,7 +44,7 @@ export default function WorkStudio() {
     if (nextIdx === activeIndex || !scrollTriggerRef.current) return;
     const st = scrollTriggerRef.current;
     const targetProgress = nextIdx / (WORK_FILMS.length - 1);
-    scrollToY(st.start + (st.end - st.start) * targetProgress, 0.85);
+    scrollToY(st.start + (st.end - st.start) * targetProgress, 0.55);
   };
 
   const handleCardClick = (film: WorkFilm, idx: number) => {
@@ -54,7 +54,7 @@ export default function WorkStudio() {
     }
     const st = scrollTriggerRef.current;
     const targetProgress = idx / (WORK_FILMS.length - 1);
-    scrollToY(st.start + (st.end - st.start) * targetProgress, 1.0);
+    scrollToY(st.start + (st.end - st.start) * targetProgress, 0.65);
   };
 
   useEffect(() => {
@@ -110,9 +110,9 @@ export default function WorkStudio() {
       scrollTriggerRef.current = ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: () => `+=${window.innerHeight * 4.2}`,
+        end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 2.3 : 2.8)}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.25,
         anticipatePin: 1,
         onUpdate: (self) => {
           updateCards(self.progress);
@@ -195,7 +195,7 @@ export default function WorkStudio() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 lg:pb-10 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-24 sm:pt-22 lg:pt-24 pb-14 sm:pb-6 lg:pb-10 origin-center will-change-transform"
       >
         <div
           className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-205 h-[44vh] rounded-full bg-blue-mid/18 blur-[120px] pointer-events-none"

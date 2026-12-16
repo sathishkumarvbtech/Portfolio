@@ -1,15 +1,131 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV_ITEMS, PROFILE, SECTION_IDS } from "@/constants";
 import { getSectionScrollTop, scrollToSection, scrollToTop, useTheme } from "@/utils";
+
+interface PillGeometry {
+  left: number;
+  width: number;
+  visible: boolean;
+}
+
+interface NavPillTrackProps {
+  variant: "desktop" | "mobile";
+  activeNavId: string;
+  scrollProgress: number;
+  pill: PillGeometry;
+  navRef: React.RefObject<HTMLElement | null>;
+  btnRefs: React.MutableRefObject<Record<string, HTMLButtonElement | null>>;
+  onSelect: (selector: string, progressOffset?: number) => void;
+}
+
+function NavPillTrack({
+  variant,
+  activeNavId,
+  scrollProgress,
+  pill,
+  navRef,
+  btnRefs,
+  onSelect,
+}: NavPillTrackProps) {
+  const isMobile = variant === "mobile";
+
+  return (
+    <div
+      className={`pointer-events-auto relative rounded-full bg-nav-bg/92 backdrop-blur-xl border border-border-token shadow-[0_8px_28px_rgba(0,0,0,0.16)] overflow-hidden ${
+        isMobile ? "max-w-full" : ""
+      }`}
+    >
+      <nav
+        ref={navRef}
+        aria-label={isMobile ? "Mobile section navigation" : "Primary navigation"}
+        className={`relative flex items-center ${
+          isMobile
+            ? "gap-0.5 p-1 overflow-x-auto no-scrollbar"
+            : "gap-1 p-1.5"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`absolute left-0 rounded-full bg-ink-strong shadow-sm transition-all duration-300 ease-out pointer-events-none ${
+            isMobile ? "top-1 bottom-1" : "top-1.5 bottom-1.5"
+          } ${pill.visible ? "opacity-100" : "opacity-0"}`}
+          style={{
+            transform: `translate3d(${pill.left}px, 0, 0)`,
+            width: `${pill.width}px`,
+          }}
+        />
+
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeNavId === item.id;
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                btnRefs.current[item.id] = el;
+              }}
+              type="button"
+              onClick={() => onSelect(item.sectionSelector, item.progressOffset)}
+              className={`relative z-10 rounded-full font-mono-label whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer ${
+                isMobile
+                  ? "px-2.5 py-1 text-[9.5px]! tracking-[0.14em]!"
+                  : "px-3 xl:px-3.5 py-1.5"
+              } ${isActive ? "text-surface" : "text-ink-muted hover:text-ink-strong"}`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Integrated live scroll progress hairline */}
+      <span
+        aria-hidden="true"
+        className="absolute left-0 right-0 bottom-0 h-0.5 bg-ink-strong/10 pointer-events-none"
+      >
+        <span
+          className="block h-full bg-accent"
+          style={{ width: `${(scrollProgress * 100).toFixed(1)}%` }}
+        />
+      </span>
+    </div>
+  );
+}
 
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeNavId, setActiveNavId] = useState<string>("");
+  const [scrollProgress, setScrollProgress] = useState(0);
   const { theme, toggleTheme } = useTheme();
 
-  // Track which section is currently in the viewport to highlight the active nav item
+  const desktopNavRef = useRef<HTMLElement | null>(null);
+  const desktopBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [desktopPill, setDesktopPill] = useState<PillGeometry>({ left: 0, width: 0, visible: false });
+
+  const mobileStripRef = useRef<HTMLElement | null>(null);
+  const mobileBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [mobilePill, setMobilePill] = useState<PillGeometry>({ left: 0, width: 0, visible: false });
+
+  const syncPillPositions = useCallback((navId: string) => {
+    const dBtn = navId ? desktopBtnRefs.current[navId] : null;
+    if (dBtn) {
+      setDesktopPill({ left: dBtn.offsetLeft, width: dBtn.offsetWidth, visible: true });
+    } else {
+      setDesktopPill((prev) => ({ ...prev, visible: false }));
+    }
+
+    const mBtn = navId ? mobileBtnRefs.current[navId] : null;
+    const mStrip = mobileStripRef.current;
+    if (mBtn && mStrip) {
+      setMobilePill({ left: mBtn.offsetLeft, width: mBtn.offsetWidth, visible: true });
+      const targetLeft = mBtn.offsetLeft - mStrip.clientWidth / 2 + mBtn.offsetWidth / 2;
+      mStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    } else {
+      setMobilePill((prev) => ({ ...prev, visible: false }));
+    }
+  }, []);
+
   useEffect(() => {
     const ordered = [
       { navId: "", selector: `#${SECTION_IDS.hero}` },
@@ -21,7 +137,13 @@ export default function Navigation() {
       { navId: "contact", selector: `#${SECTION_IDS.contact}` },
     ];
 
-    const onScroll = () => {
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+
       const y = window.scrollY + window.innerHeight * 0.35;
       let current = "";
       for (const item of ordered) {
@@ -33,10 +155,28 @@ export default function Navigation() {
       setActiveNavId((prev) => (prev === current ? prev : current));
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
+
+  useEffect(() => {
+    syncPillPositions(activeNavId);
+    const onResize = () => syncPillPositions(activeNavId);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [activeNavId, syncPillPositions]);
 
   const handleNav = (selector: string, progressOffset = 0) => {
     setMobileOpen(false);
@@ -44,7 +184,7 @@ export default function Navigation() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-120 px-3 sm:px-6 lg:px-10 py-3 sm:py-5 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-120 px-3 sm:px-6 lg:px-10 py-2.5 sm:py-4 lg:py-5 pointer-events-none">
       <div className="max-w-360 2xl:max-w-400 mx-auto flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Brand Wordmark */}
         <button
@@ -60,29 +200,18 @@ export default function Navigation() {
           <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
         </button>
 
-        {/* Centre: Floating Glass Navigation Pill with Active Indicator */}
-        <nav
-          aria-label="Primary navigation"
-          className="pointer-events-auto hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-nav-bg backdrop-blur-xl border border-border-token shadow-[0_8px_30px_rgba(0,0,0,0.14)]"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeNavId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(item.sectionSelector, item.progressOffset)}
-                className={`relative px-3 xl:px-3.5 py-1.5 rounded-full font-mono-label transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-ink-strong text-surface shadow-sm"
-                    : "text-ink-muted hover:text-ink-strong hover:bg-ink-strong/6"
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
+        {/* Centre: Desktop Floating Glass Nav with Moving Active Pill */}
+        <div className="hidden lg:block">
+          <NavPillTrack
+            variant="desktop"
+            activeNavId={activeNavId}
+            scrollProgress={scrollProgress}
+            pill={desktopPill}
+            navRef={desktopNavRef}
+            btnRefs={desktopBtnRefs}
+            onSelect={handleNav}
+          />
+        </div>
 
         {/* Right: Light/Dark Theme Toggle + Resume Link + Mobile Drawer Trigger */}
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -145,11 +274,24 @@ export default function Navigation() {
         </div>
       </div>
 
+      {/* Mobile & Tablet Active-Tracking Header Nav Strip */}
+      <div className="lg:hidden mt-2 flex justify-center">
+        <NavPillTrack
+          variant="mobile"
+          activeNavId={activeNavId}
+          scrollProgress={scrollProgress}
+          pill={mobilePill}
+          navRef={mobileStripRef}
+          btnRefs={mobileBtnRefs}
+          onSelect={handleNav}
+        />
+      </div>
+
       {/* Mobile & Tablet Glass Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="pointer-events-auto lg:hidden mt-3 mx-auto max-w-sm sm:max-w-md rounded-2xl bg-nav-bg backdrop-blur-2xl border border-border-token p-3 flex flex-col gap-1 shadow-2xl"
+          className="pointer-events-auto lg:hidden mt-2 mx-auto max-w-sm sm:max-w-md rounded-2xl bg-nav-bg backdrop-blur-2xl border border-border-token p-3 flex flex-col gap-1 shadow-2xl"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNavId === item.id;

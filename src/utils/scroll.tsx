@@ -12,6 +12,8 @@ let lenisInstanceRef: Lenis | null = null;
 
 const ScrollContext = createContext<Lenis | null>(null);
 
+const SMOOTH_EASE = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
 export function ScrollProvider({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
@@ -23,13 +25,13 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
     }
 
     const instance = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.14,
+      easing: SMOOTH_EASE,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 1.45,
+      touchMultiplier: 1.8,
     });
 
     lenisInstanceRef = instance;
@@ -61,7 +63,7 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
 /**
  * Scroll smoothly via Lenis (or native fallback under reduced motion) to an exact Y offset.
  */
-export function scrollToY(destinationY: number, duration = 1.25) {
+export function scrollToY(destinationY: number, duration = 0.8) {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clampedY = Math.max(0, Math.round(destinationY));
 
@@ -71,7 +73,7 @@ export function scrollToY(destinationY: number, duration = 1.25) {
   }
 
   if (lenisInstanceRef) {
-    lenisInstanceRef.scrollTo(clampedY, { duration });
+    lenisInstanceRef.scrollTo(clampedY, { duration, easing: SMOOTH_EASE });
   } else {
     window.scrollTo({ top: clampedY, behavior: "smooth" });
   }
@@ -98,20 +100,20 @@ export function scrollToSection(sectionSelector: string, progressOffset = 0) {
       pinnedTrigger.start + (pinnedTrigger.end - pinnedTrigger.start) * progressOffset;
   }
 
-  scrollToY(destinationY, 1.3);
+  scrollToY(destinationY, 0.85);
 }
 
 export function scrollToTop() {
-  scrollToY(0, 1.4);
+  scrollToY(0, 0.9);
 }
 
 /**
  * Scroll down smoothly by a fraction of the viewport height (clamped to page max).
  */
-export function scrollNextStep(viewportRatio = 0.72) {
+export function scrollNextStep(viewportRatio = 0.78) {
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const nextY = Math.min(maxScroll, window.scrollY + window.innerHeight * viewportRatio);
-  scrollToY(nextY, 0.9);
+  scrollToY(nextY, 0.6);
 }
 
 /**
