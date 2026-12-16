@@ -4,6 +4,7 @@ export interface ProfileData {
   roleLine1: string;
   roleLine2: string;
   email: string;
+  secondaryEmail: string;
   linkedin: string;
   resumePath: string;
   location: string;

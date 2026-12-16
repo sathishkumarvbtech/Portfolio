@@ -29,6 +29,7 @@ export default function SkillsPhysics() {
   const [isVisible, setIsVisible] = useState(false);
 
   const reducedMotion = usePrefersReducedMotion();
+  const skillsSignature = SKILLS_BALLS.map((s) => `${s.id}:${s.name}`).join("|");
 
   useSinkOnNextSection(stageRef, `#${SECTION_IDS.journey}`, reducedMotion);
 
@@ -102,28 +103,32 @@ export default function SkillsPhysics() {
       if (w <= 0 || h <= 0) return;
 
       const count = SKILLS_BALLS.length;
-      const targetArea = w * h * 0.48;
+      const fillRatio = w < 640 ? 0.34 : w >= 1440 ? 0.44 : 0.42;
+      const targetArea = w * h * fillRatio;
       const avgRadius = Math.sqrt(targetArea / (count * Math.PI));
-      const minR = Math.max(26, avgRadius * 0.84);
-      const maxR = Math.min(72, avgRadius * 1.14);
+      const minR = w < 640 ? Math.max(19, avgRadius * 0.78) : Math.max(28, avgRadius * 0.84);
+      const maxR =
+        w < 640
+          ? Math.min(36, avgRadius * 1.12)
+          : Math.min(w >= 1440 ? 74 : 64, avgRadius * 1.15);
 
-      const cols = Math.max(4, Math.floor(w / (avgRadius * 2.15)));
+      const cols = Math.max(w < 640 ? 4 : 5, Math.floor(w / (avgRadius * 2.15)));
 
       bodiesRef.current = SKILLS_BALLS.map((skill, idx) => {
-        const lenFactor = Math.min(1, Math.max(0, (skill.name.length - 4) / 12));
-        const r = Math.round(minR + (maxR - minR) * (0.35 + lenFactor * 0.65));
+        const lenFactor = Math.min(1, Math.max(0, (skill.name.length - 5) / 14));
+        const r = Math.round(minR + (maxR - minR) * (0.3 + lenFactor * 0.7));
         const col = idx % cols;
         const row = Math.floor(idx / cols);
-        const startX = ((col + 0.5) / cols) * (w - r * 2) + r + ((row % 2) * 14 - 7);
+        const startX = ((col + 0.5) / cols) * (w - r * 2) + r + ((row % 2) * 10 - 5);
         const startY = hasDroppedRef.current
-          ? h - r - Math.floor(idx / cols) * r * 1.8
-          : -r - row * (r * 2.15) - (idx % 3) * 18;
+          ? Math.max(r, h - r - row * r * 1.8)
+          : -r - row * (r * 1.9) - (idx % 3) * 12;
 
         return {
           x: Math.max(r, Math.min(w - r, startX)),
           y: startY,
           vx: (Math.random() - 0.5) * 45,
-          vy: hasDroppedRef.current ? 0 : 40 + (idx % 4) * 20,
+          vy: hasDroppedRef.current ? 0 : 80 + (idx % 4) * 25,
           r,
           tone: skill.tone,
           name: skill.name,
@@ -133,9 +138,13 @@ export default function SkillsPhysics() {
       bodiesRef.current.forEach((b, idx) => {
         const el = ballElsRef.current[idx];
         if (!el) return;
+        const longestWord = Math.max(...b.name.split(/\s+/).map((word) => word.length), 1);
+        const maxWordPx = (b.r * 1.62) / (longestWord * 0.58);
+        const radiusPx = b.r * 0.25;
+        const fontPx = Math.max(7.5, Math.min(14.5, radiusPx, maxWordPx));
         el.style.width = `${b.r * 2}px`;
         el.style.height = `${b.r * 2}px`;
-        el.style.fontSize = `${Math.max(10, Math.min(14, b.r * 0.25))}px`;
+        el.style.fontSize = `${fontPx.toFixed(1)}px`;
         el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
       });
     };
@@ -143,7 +152,7 @@ export default function SkillsPhysics() {
     initBodies();
     window.addEventListener("resize", initBodies);
     return () => window.removeEventListener("resize", initBodies);
-  }, [reducedMotion]);
+  }, [reducedMotion, skillsSignature]);
 
   useEffect(() => {
     if (reducedMotion || !isVisible) return;
@@ -269,7 +278,7 @@ export default function SkillsPhysics() {
         }
       }
 
-      for (let iter = 0; iter < 6; iter++) {
+      for (let iter = 0; iter < 8; iter++) {
         for (let i = 0; i < bodies.length; i++) {
           const a = bodies[i];
 
@@ -293,7 +302,7 @@ export default function SkillsPhysics() {
             const b = bodies[j];
             const dx = b.x - a.x;
             const dy = b.y - a.y;
-            const minD = a.r + b.r + 2;
+            const minD = a.r + b.r + 3;
             const dSq = dx * dx + dy * dy;
 
             if (dSq < minD * minD) {
@@ -362,16 +371,16 @@ export default function SkillsPhysics() {
       arena.removeEventListener("pointercancel", onPointerUp);
       arena.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [isVisible, reducedMotion]);
+  }, [isVisible, reducedMotion, skillsSignature]);
 
   const getBallClasses = (tone: "black" | "blue" | "white") => {
     if (tone === "black") {
-      return "bg-linear-to-br from-[#232732] via-black-ink to-[#050608] text-white-text border border-white/12 shadow-[inset_0_4px_10px_rgba(255,255,255,0.22),0_10px_24px_rgba(7,8,12,0.32)]";
+      return "bg-linear-to-br from-[#2b3140] via-[#181c26] to-[#10131a] text-white-text border border-blue-light/35 shadow-[inset_0_4px_12px_rgba(163,196,241,0.24),0_12px_28px_rgba(0,0,0,0.65)] light:from-[#232732] light:via-black-ink light:to-[#050608] light:border-white/15 light:shadow-[inset_0_4px_10px_rgba(255,255,255,0.22),0_10px_24px_rgba(7,8,12,0.28)]";
     }
     if (tone === "blue") {
       return "bg-linear-to-br from-blue-light via-blue-main to-blue-mid text-black-ink shadow-[inset_0_4px_10px_rgba(255,255,255,0.55),0_10px_24px_rgba(47,102,184,0.28)]";
     }
-    return "bg-linear-to-br from-white-pure to-[#eceef2] text-black-ink border border-black-ink/20 shadow-[inset_0_4px_10px_rgba(255,255,255,0.9),0_8px_20px_rgba(7,8,12,0.12)]";
+    return "bg-linear-to-br from-white-pure to-[#e7ebf2] text-black-ink border border-black-ink/20 shadow-[inset_0_4px_10px_rgba(255,255,255,0.9),0_8px_20px_rgba(7,8,12,0.14)]";
   };
 
   if (reducedMotion) {
@@ -379,14 +388,14 @@ export default function SkillsPhysics() {
       <section
         id={SECTION_IDS.skills}
         ref={sectionRef}
-        className="relative z-50 w-full bg-surface-skills text-black-ink light:text-white-text py-24 transition-colors duration-300"
+        className="relative z-50 w-full bg-surface-skills text-ink py-24 transition-colors duration-300"
         aria-label="Skills"
       >
         <CurvedSectionCap fill="var(--surface-skills)" />
         <div className="max-w-340 mx-auto px-5 sm:px-10 space-y-10">
           <SectionLabel text="Skills" />
-          <h2 className="font-serif-display text-4xl sm:text-6xl">
-            The stack, <span className="italic text-blue-deep light:text-blue-main">in your hands</span>
+          <h2 className="font-serif-display text-4xl sm:text-6xl text-ink-strong">
+            The stack, <span className="italic text-accent">in your hands</span>
           </h2>
           <div className="flex flex-wrap gap-3">
             {SKILLS_BALLS.map((skill) => (
@@ -409,43 +418,43 @@ export default function SkillsPhysics() {
     <section
       id={SECTION_IDS.skills}
       ref={sectionRef}
-      className="relative z-50 w-full h-screen bg-surface-skills text-black-ink light:text-white-text overflow-visible transition-colors duration-300"
+      className="relative z-50 w-full h-screen bg-surface-skills text-ink overflow-visible transition-colors duration-300"
       aria-label="Skills"
     >
       <CurvedSectionCap fill="var(--surface-skills)" />
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-24 pb-6 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-4 sm:pb-6 origin-center will-change-transform"
       >
-        <div className="relative z-20 max-w-340 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-3">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
+          <div className="space-y-2 sm:space-y-3">
             <SectionLabel
               text="Skills"
-              className="text-black-ink/75 light:text-white-text/75"
+              className="text-ink-muted"
             />
-            <h2 className="font-serif-display text-[clamp(2.2rem,4.4vw,3.75rem)] leading-[1.02] tracking-tight text-black-ink light:text-white-pure">
+            <h2 className="font-serif-display text-[clamp(1.85rem,4.4vw,3.9rem)] leading-[1.02] tracking-tight text-ink-strong">
               The stack,{" "}
-              <span className="italic text-blue-deep light:text-blue-main">in your hands</span>
+              <span className="italic text-accent">in your hands</span>
             </h2>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-2">
-            <div className="flex flex-wrap items-center gap-4 font-mono-label text-black-ink/70 light:text-white-text/75">
+          <div className="flex flex-col sm:items-end gap-1.5 sm:gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-4 font-mono-label text-[9.5px]! sm:text-[11px]! text-ink-muted">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-black-ink border border-white/25" />
-                <span>Core & Backend</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#232732] border border-blue-light/60 light:bg-black-ink light:border-black-ink/30" />
+                <span>Backend, DB & DevOps</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-main" />
-                <span>Frontend & State</span>
+                <span>Frontend & Agentic AI</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-white-pure border border-black-ink/35" />
-                <span>Security & Tools</span>
+                <span>DSA, Frameworks & Web</span>
               </span>
             </div>
-            <p className="font-mono-label text-blue-deep light:text-blue-main">
+            <p className="font-mono-label text-[9.5px]! sm:text-[11px]! text-accent">
               Push them around, or pick one up
             </p>
           </div>
@@ -453,7 +462,7 @@ export default function SkillsPhysics() {
 
         <div
           ref={arenaRef}
-          className="relative flex-1 max-w-340 w-full mx-auto mt-4 select-none touch-none overflow-hidden"
+          className="relative flex-1 max-w-340 2xl:max-w-400 w-full mx-auto mt-2 sm:mt-4 select-none touch-none overflow-hidden"
         >
           {SKILLS_BALLS.map((skill, idx) => (
             <div
@@ -461,7 +470,8 @@ export default function SkillsPhysics() {
               ref={(el) => {
                 ballElsRef.current[idx] = el;
               }}
-              className={`absolute top-0 left-0 rounded-full flex items-center justify-center text-center px-2 font-sans-body font-medium leading-tight cursor-grab active:cursor-grabbing will-change-transform ${getBallClasses(
+              style={{ width: 88, height: 88 }}
+              className={`absolute top-0 left-0 rounded-full flex items-center justify-center text-center px-2.5 font-sans-body font-medium leading-[1.15] cursor-grab active:cursor-grabbing will-change-transform ${getBallClasses(
                 skill.tone
               )}`}
             >

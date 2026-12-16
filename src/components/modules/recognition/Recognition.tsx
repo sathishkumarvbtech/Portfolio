@@ -149,36 +149,38 @@ export default function Recognition() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-24 pb-10 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-16 sm:pt-20 lg:pt-24 pb-4 sm:pb-6 lg:pb-10 origin-center will-change-transform"
       >
-        <div className="relative z-20 max-w-340 w-full mx-auto space-y-3">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto space-y-1.5 sm:space-y-3">
           <SectionLabel text="Recognition" />
-          <h2 className="font-serif-display text-[clamp(2rem,4.4vw,3.75rem)] leading-none text-ink-strong">
+          <h2 className="font-serif-display text-[clamp(1.65rem,4.2vw,3.9rem)] leading-none text-ink-strong">
             The numbers, <span className="italic text-accent">and the paper</span>
           </h2>
         </div>
 
-        <div className="relative z-20 flex-1 max-w-340 w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="font-mono-label tabular-nums-display text-accent">
+        <div className="relative z-20 flex-1 max-w-340 2xl:max-w-400 w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-14 items-center min-h-0">
+          <div className="lg:col-span-6 space-y-2 sm:space-y-4 lg:space-y-5">
+            <div className="font-mono-label text-[10px]! sm:text-[11px]! tabular-nums-display text-accent">
               {currentAch.index} · Achievements
             </div>
 
-            <div className="overflow-hidden">
+            <div className="overflow-visible py-0.5 sm:py-1">
               <span
                 ref={numRef}
-                className="font-serif-display tabular-nums-display block text-[14vh] sm:text-[22vh] lg:text-[26vh] leading-[0.88] tracking-tight text-gradient-blue"
+                className="font-serif-display tabular-nums-display block text-[8.5vh] sm:text-[13vh] lg:text-[21vh] leading-[1.04] pt-1 tracking-tight text-gradient-blue"
               >
                 {currentAch.target}
                 {currentAch.suffix}
               </span>
             </div>
 
-            <div className="space-y-2 max-w-md">
-              <div className="font-serif-display text-2xl sm:text-3xl text-ink-strong">
+            <div className="space-y-1 sm:space-y-2 max-w-md">
+              <div className="font-serif-display text-lg sm:text-2xl lg:text-3xl text-ink-strong">
                 {currentAch.caption}
               </div>
-              <div className="font-mono-label text-ink-muted">{currentAch.subline}</div>
+              <div className="font-mono-label text-[9.5px]! sm:text-[11px]! text-ink-muted line-clamp-1 sm:line-clamp-none">
+                {currentAch.subline}
+              </div>
             </div>
 
             <div className="w-full max-w-sm h-1 rounded-full bg-ink-strong/10 overflow-hidden">
@@ -189,9 +191,9 @@ export default function Recognition() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-4">
-            <div className="flex items-center justify-between font-mono-label text-ink-muted">
-              <span>Credentials & Core Engineering</span>
+          <div className="lg:col-span-6 space-y-1.5 sm:space-y-3 lg:space-y-4">
+            <div className="flex items-center justify-between font-mono-label text-[10px]! sm:text-[11px]! text-ink-muted">
+              <span>Skills, Credentials &amp; Services</span>
               <span className="text-accent tabular-nums-display">
                 {revealedRows} / {CREDENTIALS_REGISTER.length}
               </span>
@@ -204,20 +206,20 @@ export default function Recognition() {
                 return (
                   <div
                     key={row.number}
-                    className={`relative py-2.5 sm:py-3 transition-all duration-400 ${
+                    className={`relative py-1.5 sm:py-2 lg:py-3 transition-all duration-400 ${
                       isRevealed ? "opacity-100 translate-y-0" : "opacity-20 translate-y-2"
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-3 font-mono text-[11px] sm:text-xs">
+                    <div className="flex items-baseline justify-between gap-2 sm:gap-3 font-mono text-[10px] sm:text-xs">
                       <span
-                        className={`w-7 shrink-0 tabular-nums-display ${
+                        className={`w-6 sm:w-7 shrink-0 tabular-nums-display ${
                           isNewest ? "text-accent" : "text-ink-muted"
                         }`}
                       >
                         {row.number}
                       </span>
                       <span
-                        className={`flex-1 font-medium tracking-wide ${
+                        className={`flex-1 font-medium tracking-wide truncate sm:whitespace-normal ${
                           isNewest ? "text-accent" : "text-ink"
                         }`}
                       >
@@ -233,7 +235,7 @@ export default function Recognition() {
                     </div>
 
                     <div
-                      className={`mt-2 h-px transition-all duration-500 origin-left ${
+                      className={`mt-1 sm:mt-1.5 lg:mt-2 h-px transition-all duration-500 origin-left ${
                         isNewest ? "bg-accent/70" : "bg-border-token"
                       }`}
                       style={{

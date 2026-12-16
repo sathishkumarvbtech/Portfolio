@@ -24,6 +24,10 @@
   --color-surface-elevated: var(--surface-panel);
   --color-surface-contrast: var(--surface-contrast);
   --color-surface-skills: var(--surface-skills);
+  --color-surface-blue: var(--surface-blue);
+  --color-surface-blue-mid: var(--surface-blue-mid);
+  --color-surface-blue-end: var(--surface-blue-end);
+  --color-surface-about: var(--surface-about);
   --color-ink: var(--ink-primary);
   --color-ink-strong: var(--ink-strong);
   --color-ink-muted: var(--ink-muted);
@@ -45,7 +49,11 @@
   --surface-secondary: #0a0b0f;
   --surface-panel: #11141b;
   --surface-contrast: #f4f4f2;
-  --surface-skills: #ffffff;
+  --surface-skills: #0a0b0f;
+  --surface-blue: #295ba7;
+  --surface-blue-mid: #1d437e;
+  --surface-blue-end: #10264c;
+  --surface-about: #11141b;
   --ink-primary: #f4f4f2;
   --ink-strong: #ffffff;
   --ink-muted: #9a9ca3;
@@ -64,7 +72,11 @@
   --surface-secondary: #ffffff;
   --surface-panel: #e7ebf2;
   --surface-contrast: #0a0b0f;
-  --surface-skills: #0a0b0f;
+  --surface-skills: #ffffff;
+  --surface-blue: #4f88d8;
+  --surface-blue-mid: #3d76c8;
+  --surface-blue-end: #2f66b8;
+  --surface-about: #ffffff;
   --ink-primary: #0a0b0f;
   --ink-strong: #07080c;
   --ink-muted: #4b5263;
@@ -204,7 +216,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: -25.8vh;
+    top: -25.4vh;
     height: 26vh;
     width: 100%;
     pointer-events: none;

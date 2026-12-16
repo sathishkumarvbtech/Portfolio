@@ -8,7 +8,6 @@ import {
   ABOUT_COPY,
   ABOUT_FACTS,
   PROFILE,
-  SECTION_COLORS,
   SECTION_IDS,
   WHY_COUNTERS,
 } from "@/constants";
@@ -31,7 +30,10 @@ export default function WhyDoorAbout() {
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      const mobile = window.innerWidth < 768;
+      const vw = window.innerWidth;
+      const mobile = vw < 768;
+      const archW = vw < 640 ? "196px" : mobile ? "250px" : "min(30vw, 410px)";
+      const archH = vw < 640 ? "256px" : mobile ? "330px" : "min(56vh, 520px)";
       const counterValues = WHY_COUNTERS.map(() => ({ val: 0 }));
 
       const lines = gsap.utils.toArray<SVGPathElement>(".why-connector-line");
@@ -58,17 +60,27 @@ export default function WhyDoorAbout() {
           height: "100vh",
           borderTopLeftRadius: "0px",
           borderTopRightRadius: "0px",
+          borderColor: "rgba(255, 255, 255, 0)",
+          boxShadow: "0 0px 0px rgba(7, 8, 12, 0)",
         },
         {
-          width: mobile ? "240px" : "min(32vw, 390px)",
-          height: mobile ? "310px" : "min(56vh, 510px)",
+          width: archW,
+          height: archH,
           borderTopLeftRadius: "999px",
           borderTopRightRadius: "999px",
+          borderColor: "rgba(255, 255, 255, 0.28)",
+          boxShadow: "0 30px 90px rgba(7, 8, 12, 0.42)",
           duration: 0.16,
           ease: "power2.inOut",
         },
         0
       )
+        .fromTo(
+          [".door-leaf-left", ".door-leaf-right"],
+          { borderColor: "rgba(255, 255, 255, 0)" },
+          { borderColor: "rgba(255, 255, 255, 0.25)", duration: 0.08, ease: "none" },
+          0.02
+        )
         .fromTo(
           ".why-bg-word",
           { opacity: 0.25, scale: 1.08 },
@@ -174,8 +186,8 @@ export default function WhyDoorAbout() {
         .to(
           ".door-shell",
           {
-            width: mobile ? "240px" : "min(32vw, 390px)",
-            height: mobile ? "310px" : "min(56vh, 510px)",
+            width: archW,
+            height: archH,
             borderTopLeftRadius: "999px",
             borderTopRightRadius: "999px",
             duration: 0.14,
@@ -209,10 +221,10 @@ export default function WhyDoorAbout() {
       <section
         id={SECTION_IDS.whyDoor}
         ref={sectionRef}
-        className="relative z-20 w-full bg-blue-mid text-white-pure"
+        className="relative z-20 w-full bg-surface-blue text-white-pure transition-colors duration-300"
         aria-label="Why me and About"
       >
-        <CurvedSectionCap fill={SECTION_COLORS.blueMid} />
+        <CurvedSectionCap fill="var(--surface-blue)" />
         <div className="max-w-330 mx-auto px-5 sm:px-10 py-20 space-y-16">
           <div className="text-center space-y-4">
             <p className="font-mono-label text-blue-light">Why me</p>
@@ -221,7 +233,7 @@ export default function WhyDoorAbout() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6">
               {WHY_COUNTERS.map((c) => (
-                <div key={c.id} className="p-5 rounded-2xl bg-blue-deep/60 border border-white/20">
+                <div key={c.id} className="p-5 rounded-2xl bg-surface-blue-end/80 border border-white/20">
                   <div className="font-serif-display tabular-nums-display text-4xl">
                     {c.decimals > 0 ? c.target.toFixed(c.decimals) : c.target}
                     {c.suffix}
@@ -232,9 +244,9 @@ export default function WhyDoorAbout() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white-text light:bg-white-pure text-black-ink p-6 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div className="rounded-3xl bg-surface-about text-ink border border-border-token p-6 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center transition-colors duration-300">
             <div className="md:col-span-5 flex flex-col items-center gap-3">
-              <div className="w-64 sm:w-72 h-80 sm:h-96 rounded-t-full overflow-hidden bg-black-ink border border-black-ink/15 flex items-end justify-center">
+              <div className="w-64 sm:w-72 h-80 sm:h-96 rounded-t-full overflow-hidden bg-surface-blue-end/85 light:bg-black-ink border border-border-token flex items-end justify-center">
                 <Image
                   src="/portrait.webp"
                   alt="Sathishkumar V"
@@ -244,23 +256,23 @@ export default function WhyDoorAbout() {
                   className="h-[92%] w-auto object-contain object-bottom"
                 />
               </div>
-              <span className="font-mono-label text-black-ink/60">
-                {PROFILE.name} · {PROFILE.location}
+              <span className="font-mono-label text-ink-muted">
+                <span className="normal-case">{PROFILE.name}</span> · {PROFILE.location}
               </span>
             </div>
             <div className="md:col-span-7 space-y-6">
-              <SectionLabel text={ABOUT_COPY.label} dotColor={SECTION_COLORS.blueDeep} />
-              <h3 className="font-serif-display text-3xl sm:text-5xl leading-[1.08]">
+              <SectionLabel text={ABOUT_COPY.label} dotColor="var(--accent-blue)" />
+              <h3 className="font-serif-display text-3xl sm:text-5xl leading-[1.08] text-ink-strong">
                 {ABOUT_COPY.statementStart}
-                <span className="italic text-blue-deep">{ABOUT_COPY.statementHighlight}</span>
+                <span className="italic text-accent">{ABOUT_COPY.statementHighlight}</span>
                 {ABOUT_COPY.statementEnd}
               </h3>
-              <p className="text-black-ink/80 text-base leading-relaxed">{ABOUT_COPY.paragraph}</p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-black-ink/15">
+              <p className="text-ink/80 text-base leading-relaxed">{ABOUT_COPY.paragraph}</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-border-token">
                 {ABOUT_FACTS.map((fact) => (
                   <div key={fact.label}>
-                    <div className="font-mono-label text-black-ink/55">{fact.label}</div>
-                    <div className="text-sm sm:text-base font-medium text-black-ink mt-1">
+                    <div className="font-mono-label text-ink-muted">{fact.label}</div>
+                    <div className="text-sm sm:text-base font-medium text-ink-strong mt-1">
                       {fact.value}
                     </div>
                   </div>
@@ -277,14 +289,14 @@ export default function WhyDoorAbout() {
     <section
       id={SECTION_IDS.whyDoor}
       ref={sectionRef}
-      className="relative z-20 w-full h-screen bg-blue-mid text-white-pure overflow-visible"
+      className="relative z-20 w-full h-screen bg-surface-blue text-white-pure overflow-visible transition-colors duration-300"
       aria-label="Why me and About"
     >
-      <CurvedSectionCap fill={SECTION_COLORS.blueMid} />
+      <CurvedSectionCap fill="var(--surface-blue)" />
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex items-center justify-center bg-linear-to-b from-blue-mid via-[#3d76c8] to-blue-deep origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex items-center justify-center bg-linear-to-b from-surface-blue via-surface-blue-mid to-surface-blue-end origin-center will-change-transform transition-colors duration-300"
       >
         <div className="grid-4col-overlay absolute inset-0 pointer-events-none" aria-hidden="true" />
 
@@ -333,20 +345,20 @@ export default function WhyDoorAbout() {
           />
         </svg>
 
-        <div className="absolute inset-0 max-w-360 mx-auto pointer-events-none z-20 p-5 sm:p-10">
+        <div className="absolute inset-0 max-w-360 2xl:max-w-400 mx-auto pointer-events-none z-20 p-4 sm:p-8 lg:p-10">
           {WHY_COUNTERS.map((metric, idx) => {
             const posClasses: Record<string, string> = {
-              "top-left": "top-20 sm:top-24 left-5 sm:left-12 text-left",
-              "top-right": "top-20 sm:top-24 right-5 sm:right-12 text-right",
-              "bottom-left": "bottom-12 sm:bottom-20 left-5 sm:left-12 text-left",
-              "bottom-right": "bottom-12 sm:bottom-20 right-5 sm:right-12 text-right",
+              "top-left": "top-16 sm:top-24 left-4 sm:left-10 lg:left-12 text-left",
+              "top-right": "top-16 sm:top-24 right-4 sm:right-10 lg:right-12 text-right",
+              "bottom-left": "bottom-8 sm:bottom-16 lg:bottom-20 left-4 sm:left-10 lg:left-12 text-left",
+              "bottom-right": "bottom-8 sm:bottom-16 lg:bottom-20 right-4 sm:right-10 lg:right-12 text-right",
             };
             return (
               <div
                 key={metric.id}
                 className={`why-counter-item absolute ${posClasses[metric.position]} opacity-0`}
               >
-                <div className="font-serif-display tabular-nums-display text-3xl sm:text-5xl md:text-6xl leading-none text-white-pure">
+                <div className="font-serif-display tabular-nums-display text-2xl sm:text-5xl md:text-6xl 2xl:text-7xl leading-none text-white-pure">
                   <span
                     ref={(el) => {
                       counterNumsRef.current[idx] = el;
@@ -355,7 +367,7 @@ export default function WhyDoorAbout() {
                     0{metric.suffix}
                   </span>
                 </div>
-                <div className="font-mono-label text-white-text/85 mt-1.5 max-w-35 sm:max-w-47.5">
+                <div className="font-mono-label text-[9px]! sm:text-[11px]! text-white-text/85 mt-1 sm:mt-1.5 max-w-32 sm:max-w-48">
                   {metric.caption}
                 </div>
               </div>
@@ -364,17 +376,17 @@ export default function WhyDoorAbout() {
         </div>
 
         <div
-          className="door-shell relative z-30 overflow-hidden shadow-[0_30px_90px_rgba(7,8,12,0.48)] border border-white/25 bg-white-text light:bg-white-pure"
+          className="door-shell relative z-30 overflow-hidden border border-transparent bg-surface-about transition-colors duration-300"
           style={{
             width: "100vw",
             height: "100vh",
             perspective: "1400px",
           }}
         >
-          <div className="about-interior absolute inset-0 w-full h-full bg-white-text light:bg-white-pure text-black-ink flex items-center justify-center opacity-0 overflow-y-auto">
-            <div className="w-full max-w-7xl mx-auto px-5 sm:px-10 pt-20 pb-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-12 items-center">
+          <div className="about-interior absolute inset-0 w-full h-full bg-surface-about text-ink flex items-center justify-center opacity-0 overflow-y-auto transition-colors duration-300">
+            <div className="w-full max-w-7xl 2xl:max-w-380 mx-auto px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 pb-6 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
               <div className="md:col-span-5 flex flex-col items-center gap-2 sm:gap-3">
-                <div className="w-36 h-44 sm:w-64 sm:h-80 md:w-80 md:h-105 rounded-t-full rounded-b-2xl overflow-hidden bg-linear-to-b from-blue-deep via-blue-mid to-black-ink border border-black-ink/15 shadow-xl flex items-end justify-center relative">
+                <div className="w-28 h-36 sm:w-52 sm:h-68 md:w-64 md:h-84 lg:w-80 lg:h-105 2xl:w-92 2xl:h-116 rounded-t-full rounded-b-2xl overflow-hidden bg-linear-to-b from-surface-blue via-surface-blue-end to-black-ink border border-border-token shadow-xl flex items-end justify-center relative">
                   <Image
                     src="/portrait.webp"
                     alt="Sathishkumar V portrait inside arch"
@@ -384,34 +396,34 @@ export default function WhyDoorAbout() {
                     className="h-[92%] w-auto object-contain object-bottom select-none"
                   />
                 </div>
-                <span className="font-mono-label text-black-ink/60">
-                  {PROFILE.name} · {PROFILE.location}
+                <span className="font-mono-label text-ink-muted">
+                  <span className="normal-case">{PROFILE.name}</span> · {PROFILE.location}
                 </span>
               </div>
 
               <div className="md:col-span-7 space-y-3 sm:space-y-5">
                 <SectionLabel
                   text={ABOUT_COPY.label}
-                  dotColor={SECTION_COLORS.blueDeep}
-                  lineColor={SECTION_COLORS.blackInk}
-                  className="text-black-ink/75"
+                  dotColor="var(--accent-blue)"
+                  lineColor="var(--ink-primary)"
+                  className="text-ink-muted"
                 />
 
-                <h2 className="font-serif-display text-[clamp(1.6rem,3.2vw,2.9rem)] leading-[1.08] tracking-[-0.02em] text-black-ink">
+                <h2 className="font-serif-display text-[clamp(1.6rem,3.2vw,2.9rem)] leading-[1.08] tracking-[-0.02em] text-ink-strong">
                   {ABOUT_COPY.statementStart}
-                  <span className="italic text-blue-deep">{ABOUT_COPY.statementHighlight}</span>
+                  <span className="italic text-accent">{ABOUT_COPY.statementHighlight}</span>
                   {ABOUT_COPY.statementEnd}
                 </h2>
 
-                <p className="text-xs sm:text-base text-black-ink/75 leading-[1.62] max-w-2xl">
+                <p className="text-xs sm:text-base text-ink/80 leading-[1.62] max-w-2xl">
                   {ABOUT_COPY.paragraph}
                 </p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-2.5 sm:gap-y-4 pt-3 border-t border-black-ink/15">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-2.5 sm:gap-y-4 pt-3 border-t border-border-token">
                   {ABOUT_FACTS.map((fact) => (
                     <div key={fact.label}>
-                      <div className="font-mono-label text-black-ink/50">{fact.label}</div>
-                      <div className="text-xs sm:text-sm font-medium text-black-ink mt-0.5 sm:mt-1">
+                      <div className="font-mono-label text-ink-muted">{fact.label}</div>
+                      <div className="text-xs sm:text-sm font-medium text-ink-strong mt-0.5 sm:mt-1">
                         {fact.value}
                       </div>
                     </div>
@@ -425,8 +437,8 @@ export default function WhyDoorAbout() {
             className="absolute inset-0 flex pointer-events-none"
             style={{ transformStyle: "preserve-3d", perspective: "1200px" }}
           >
-            <div className="door-leaf-left w-1/2 h-full bg-linear-to-b from-blue-mid via-[#356bc0] to-[#1e4689] border-r border-white/30 origin-left will-change-transform shadow-[inset_-12px_0_30px_rgba(7,8,12,0.22)]" />
-            <div className="door-leaf-right w-1/2 h-full bg-linear-to-b from-blue-mid via-[#356bc0] to-[#1e4689] border-l border-white/30 origin-right will-change-transform shadow-[inset_12px_0_30px_rgba(7,8,12,0.22)]" />
+            <div className="door-leaf-left w-1/2 h-full bg-linear-to-b from-surface-blue via-surface-blue-mid to-surface-blue-end border-r border-transparent origin-left will-change-transform" />
+            <div className="door-leaf-right w-1/2 h-full bg-linear-to-b from-surface-blue via-surface-blue-mid to-surface-blue-end border-l border-transparent origin-right will-change-transform" />
           </div>
 
           <div className="door-front-copy absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none opacity-0">
@@ -435,7 +447,7 @@ export default function WhyDoorAbout() {
               Code that earns <span className="italic">real results</span>
             </h2>
             <p className="text-xs sm:text-sm text-white-text/85 max-w-65 mt-3 leading-relaxed">
-              Four years engineering high-throughput React, Next.js, and MERN systems built for scale.
+              Four years engineering scalable web apps, websites, APIs, and intelligent cloud systems.
             </p>
             <p className="font-script-sig text-3xl sm:text-4xl text-blue-light mt-5">
               {PROFILE.name}

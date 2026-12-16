@@ -244,11 +244,11 @@ def build_og_image():
     f_mono_sm = load_font(FONT_MONO, 16)
 
     draw.ellipse([72, 174, 80, 182], fill=(132, 175, 229))
-    draw.text((92, 168), "PORTFOLIO  ·  SATHISHKUMAR V", fill=(154, 156, 163), font=f_eyebrow)
+    draw.text((92, 168), "PORTFOLIO  ·  Sathishkumar V", fill=(154, 156, 163), font=f_eyebrow)
     draw.text((72, 214), "Senior Software", fill=(244, 244, 242), font=f_serif_lg)
-    draw.text((72, 282), "& MERN Developer", fill=(132, 175, 229), font=f_serif_lg)
-    draw.text((72, 374), "React.js · Next.js · Node.js · TypeScript", fill=(244, 244, 242), font=f_sans_md)
-    draw.text((72, 418), "Dubai, UAE  ·  4+ Years Production Scale", fill=(154, 156, 163), font=f_mono_sm)
+    draw.text((72, 282), "Engineer", fill=(132, 175, 229), font=f_serif_lg)
+    draw.text((72, 374), "Next.js · NestJS · Python · FastAPI · MySQL · DSA", fill=(244, 244, 242), font=f_sans_md)
+    draw.text((72, 418), "Web Apps, Websites & Freelance Services  ·  contact@sathishkumarv.dev", fill=(154, 156, 163), font=f_mono_sm)
 
     canvas.save(os.path.join(PUBLIC, "og.jpg"), "JPEG", quality=94)
     print("Saved crisp HQ public/og.jpg (1200x630)")

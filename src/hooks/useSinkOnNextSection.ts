@@ -28,10 +28,11 @@ export function useSinkOnNextSection(
       ctx = gsap.context(() => {
         gsap.fromTo(
           stage,
-          { scale: 1, filter: "brightness(1)" },
+          { scale: 1, filter: "brightness(1)", borderRadius: "0px" },
           {
-            scale: 0.92,
+            scale: 0.95,
             filter: "brightness(0.45)",
+            borderRadius: "24px",
             ease: "none",
             immediateRender: false,
             scrollTrigger: {

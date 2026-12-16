@@ -56,12 +56,12 @@ export default function CurvedSectionCap({ fill }: CurvedSectionCapProps) {
   return (
     <div ref={capRef} className="curve-rise-cap" aria-hidden="true">
       <svg
-        viewBox="0 0 1440 260"
+        viewBox="0 0 1440 264"
         preserveAspectRatio="none"
         className="w-full h-full block"
       >
         <path
-          d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z"
+          d="M0,260 Q720,0 1440,260 L1440,264 L0,264 Z"
           fill={fill}
         />
       </svg>

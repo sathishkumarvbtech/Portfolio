@@ -157,20 +157,20 @@ export default function CoreProjects() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-20 sm:pt-24 pb-6 sm:pb-8 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-16 sm:pt-20 lg:pt-24 pb-4 sm:pb-6 lg:pb-8 origin-center will-change-transform"
       >
-        <div className="relative z-20 max-w-340 w-full mx-auto flex items-center justify-between gap-4 shrink-0">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center justify-between gap-4 shrink-0">
           <div className="flex-1 max-w-md">
             <SectionLabel text="Core projects" />
           </div>
-          <div className="font-serif-display tabular-nums-display text-2xl sm:text-5xl leading-none text-ink-strong">
+          <div className="font-serif-display tabular-nums-display text-2xl sm:text-4xl lg:text-5xl leading-none text-ink-strong">
             <span>{currentProject.index}</span>
             <span className="text-accent mx-1.5">/</span>
             <span className="text-ink-muted">03</span>
           </div>
         </div>
 
-        <div className="relative z-20 flex-1 max-w-340 w-full mx-auto flex items-center my-2 min-h-0">
+        <div className="relative z-20 flex-1 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center my-1.5 sm:my-2 min-h-0">
           {CORE_PROJECTS.map((proj, pIdx) => {
             const isCurrent = pIdx === activeProject;
             const beatToShow = isCurrent ? activeBeat : 0;
@@ -185,22 +185,22 @@ export default function CoreProjects() {
                 className="absolute inset-0 flex items-center will-change-transform"
               >
                 <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
-                  <div className="lg:col-span-6 order-2 lg:order-1 space-y-2.5 sm:space-y-4">
-                    <div className="font-mono-label text-accent">{proj.kind}</div>
+                  <div className="lg:col-span-6 order-2 lg:order-1 space-y-2 sm:space-y-3.5 lg:space-y-4">
+                    <div className="font-mono-label text-[10px]! sm:text-[11px]! text-accent">{proj.kind}</div>
 
-                    <h3 className="font-serif-display text-[clamp(2rem,4.8vw,5.15rem)] leading-[0.95] tracking-[-0.025em] text-gradient-blue">
+                    <h3 className="font-serif-display text-[clamp(1.65rem,4.5vw,5.25rem)] leading-[0.95] tracking-[-0.025em] text-gradient-blue">
                       {proj.title}
                     </h3>
 
-                    <p className="font-serif-display italic text-base sm:text-2xl text-accent leading-snug">
+                    <p className="font-serif-display italic text-sm sm:text-xl lg:text-2xl text-accent leading-snug">
                       {proj.hook}
                     </p>
 
-                    <div className="pt-0.5 space-y-1.5 sm:space-y-3 min-h-19 sm:min-h-27">
-                      <div className="font-mono-label text-ink-muted">
+                    <div className="pt-0.5 space-y-1 sm:space-y-2.5 lg:space-y-3 min-h-16 sm:min-h-24 lg:min-h-27">
+                      <div className="font-mono-label text-[10px]! sm:text-[11px]! text-ink-muted">
                         {currentBeat.label}
                       </div>
-                      <p className="text-sm sm:text-[18px] leading-[1.58] text-ink/95 transition-opacity duration-300">
+                      <p className="text-xs sm:text-base lg:text-[18px] leading-[1.52] sm:leading-[1.58] text-ink/95 transition-opacity duration-300 line-clamp-3 sm:line-clamp-none">
                         {currentBeat.text}
                       </p>
 
@@ -245,7 +245,7 @@ export default function CoreProjects() {
           })}
         </div>
 
-        <div className="relative z-20 max-w-340 w-full mx-auto flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-10 pt-2 shrink-0">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-8 lg:gap-10 pt-2 shrink-0">
           {CORE_PROJECTS.map((proj, idx) => {
             const isActive = idx === activeProject;
             return (

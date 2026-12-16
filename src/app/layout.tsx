@@ -10,25 +10,32 @@ import { ScrollProvider, ThemeProvider } from "@/utils";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sathishkumarv.dev"),
-  title: "Sathishkumar V — Senior Software & MERN Developer",
+  title: "Sathishkumar V — Senior Software Engineer",
   description:
-    "Senior Software Engineer & MERN Stack Developer with 4+ years of hands-on experience engineering high-throughput Next.js, React, Node.js, and TypeScript applications.",
+    "Senior Software Engineer available for full-time roles and freelance services: Next.js, React.js, TypeScript, Node.js, Express.js, NestJS, Python, FastAPI, MongoDB, MySQL, DSA, Agentic AI, and DevOps.",
   authors: [{ name: "Sathishkumar V" }],
   keywords: [
     "Sathishkumar V",
     "Senior Software Engineer",
-    "MERN Stack Developer",
-    "React.js",
+    "Freelance Software Engineer",
     "Next.js",
-    "TypeScript",
+    "React.js",
     "Node.js",
+    "Express.js",
+    "NestJS",
+    "Python",
+    "FastAPI",
     "MongoDB",
-    "Dubai",
+    "MySQL",
+    "Data Structures & Algorithms",
+    "Agentic AI",
+    "DevOps",
+    "Web Apps & APIs",
   ],
   openGraph: {
-    title: "Sathishkumar V — Senior Software & MERN Developer",
+    title: "Sathishkumar V — Senior Software Engineer",
     description:
-      "Senior Software Engineer & MERN Stack Developer crafting high-throughput React, Next.js, and Node.js systems.",
+      "Senior Software Engineer for hiring teams & freelance clients—building Next.js/React web apps, websites, NestJS & FastAPI APIs, MongoDB/MySQL, Agentic AI, and DevOps.",
     url: "https://sathishkumarv.dev",
     siteName: "Sathishkumar V",
     images: [
@@ -36,7 +43,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Sathishkumar V — Senior Software & MERN Developer",
+        alt: "Sathishkumar V — Senior Software Engineer",
       },
     ],
     locale: "en_US",
@@ -44,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sathishkumar V — Senior Software & MERN Developer",
+    title: "Sathishkumar V — Senior Software Engineer",
     description:
-      "Senior Software Engineer & MERN Stack Developer crafting high-throughput React, Next.js, and Node.js systems.",
+      "Senior Software Engineer for hiring teams & freelance clients—web apps, websites, NestJS & FastAPI APIs, Agentic AI, and DevOps.",
     images: ["/og.jpg"],
   },
   icons: {

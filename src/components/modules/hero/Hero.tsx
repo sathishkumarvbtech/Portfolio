@@ -95,7 +95,7 @@ export default function Hero() {
           aria-hidden="true"
         />
 
-        <div className="absolute bottom-[28vh] md:bottom-0 left-1/2 md:left-[52%] -translate-x-1/2 z-20 pointer-events-none flex items-end justify-center h-[48vh] sm:h-[62vh] md:h-[88vh] w-auto">
+        <div className="absolute bottom-[34vh] md:bottom-0 left-1/2 md:left-[56%] lg:left-[55%] -translate-x-1/2 z-20 pointer-events-none flex items-end justify-center h-[42vh] sm:h-[52vh] md:h-[64vh] lg:h-[84vh] 2xl:h-[88vh] w-auto">
           <Image
             src="/portrait.webp"
             alt="Sathishkumar V portrait"
@@ -108,21 +108,23 @@ export default function Hero() {
         </div>
 
         <div
-          className="absolute inset-x-0 bottom-0 h-[52vh] md:h-56 bg-linear-to-t from-surface via-surface/88 md:via-surface/70 to-transparent z-20 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-[56vh] md:h-56 bg-linear-to-t from-surface via-surface/95 md:via-surface/72 to-transparent z-20 pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="relative z-30 h-full max-w-360 mx-auto px-5 sm:px-10 pt-24 pb-7 sm:pb-12 flex flex-col justify-end md:justify-between pointer-events-none">
+        <div className="relative z-30 h-full max-w-360 2xl:max-w-400 mx-auto px-4 sm:px-8 lg:px-10 pt-20 sm:pt-24 pb-6 sm:pb-10 lg:pb-12 flex flex-col justify-end md:justify-between pointer-events-none">
           <div className="hidden md:block" />
 
-          <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8">
-            <div className="max-w-xl space-y-3.5 md:space-y-5 pointer-events-auto">
+          <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+            <div className="max-w-full sm:max-w-md md:max-w-xs lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl space-y-3 md:space-y-4 lg:space-y-5 pointer-events-auto">
               <div className="hero-kicker flex items-center gap-2.5 font-mono-label text-accent">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                <span>Hi, I&apos;m {PROFILE.wordmark}</span>
+                <span>
+                  Hi, I&apos;m <span className="normal-case">{PROFILE.wordmark}</span>
+                </span>
               </div>
 
-              <h1 className="font-serif-display text-[clamp(2.35rem,5vw,4.15rem)] leading-[1.02] tracking-[-0.025em] text-ink font-normal">
+              <h1 className="font-serif-display text-[clamp(2.1rem,4.6vw,4.5rem)] leading-[1.02] tracking-tight text-ink font-normal">
                 <span className="block overflow-hidden pb-1">
                   <span className="hero-title-line block">{PROFILE.roleLine1}</span>
                 </span>
@@ -142,14 +144,14 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="hero-quote-block max-w-xs sm:max-w-sm md:text-right space-y-2 md:space-y-3 pointer-events-auto">
-              <p className="font-serif-display text-base sm:text-[21px] leading-[1.34] text-ink-muted">
+            <div className="hero-quote-block max-w-full sm:max-w-sm md:max-w-64 lg:max-w-sm 2xl:max-w-md md:text-right space-y-2 md:space-y-3 pointer-events-auto">
+              <p className="font-serif-display text-[15px] sm:text-lg lg:text-[21px] 2xl:text-2xl leading-[1.34] text-ink-muted">
                 {PROFILE.quoteStart}
                 <span className="text-ink-strong">{PROFILE.quoteHighlight1}</span>
                 {PROFILE.quoteMid}
                 <span className="text-ink-strong">{PROFILE.quoteHighlight2}</span>
               </p>
-              <p className="font-script-sig text-[28px] sm:text-[38px] leading-none text-accent">
+              <p className="font-script-sig text-[26px] sm:text-[34px] lg:text-[38px] 2xl:text-[44px] leading-none text-accent">
                 {PROFILE.name}
               </p>
             </div>

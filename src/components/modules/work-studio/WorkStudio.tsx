@@ -187,7 +187,7 @@ export default function WorkStudio() {
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-24 pb-10 origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-6 lg:pb-10 origin-center will-change-transform"
       >
         <div
           className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-205 h-[44vh] rounded-full bg-blue-mid/18 blur-[120px] pointer-events-none"
@@ -199,13 +199,13 @@ export default function WorkStudio() {
           aria-hidden="true"
         />
 
-        <div className="relative z-20 max-w-340 w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-3 max-w-md">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+          <div className="space-y-2 sm:space-y-3 max-w-md">
             <SectionLabel text="Selected work" />
             <p className="font-mono-label text-ink-muted">Now screening</p>
           </div>
 
-          <div className="font-serif-display tabular-nums-display text-4xl sm:text-6xl leading-none tracking-tight text-ink-strong">
+          <div className="font-serif-display tabular-nums-display text-3xl sm:text-5xl lg:text-6xl leading-none tracking-tight text-ink-strong">
             <span>{currentFilm.index}</span>
             <span className="text-accent mx-2">/</span>
             <span className="text-ink-muted">08</span>
@@ -217,7 +217,7 @@ export default function WorkStudio() {
           style={{ perspective: "1300px", transformStyle: "preserve-3d" }}
         >
           <div
-            className="relative w-full h-55 sm:h-77.5 md:h-90 flex items-center justify-center"
+            className="relative w-full h-48 sm:h-72 md:h-84 lg:h-90 2xl:h-108 flex items-center justify-center"
             style={{ transformStyle: "preserve-3d" }}
           >
             {WORK_FILMS.map((film, idx) => (
@@ -227,10 +227,10 @@ export default function WorkStudio() {
                   cardRefs.current[idx] = el;
                 }}
                 onClick={() => handleCardClick(film, idx)}
-                className="absolute w-[76vw] sm:w-[54vw] max-w-150 aspect-video cursor-pointer will-change-transform group"
+                className="absolute w-[82vw] sm:w-[62vw] lg:w-[54vw] max-w-150 2xl:max-w-180 aspect-video cursor-pointer will-change-transform group"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                <div className="relative w-full h-full rounded-xl overflow-hidden border border-border-token bg-black-panel shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+                <div className="relative w-full h-full rounded-xl overflow-hidden border border-border-token bg-surface-elevated shadow-[0_24px_70px_rgba(0,0,0,0.45)] light:shadow-[0_20px_56px_rgba(10,11,15,0.16)]">
                   <video
                     ref={(el) => {
                       videoRefs.current[idx] = el;
@@ -243,11 +243,11 @@ export default function WorkStudio() {
                     preload="none"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-black-page/45 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black-page/45 light:from-black-page/20 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity" />
                 </div>
 
                 <div
-                  className="studio-reflection hidden sm:block absolute left-0 right-0 top-[102%] h-[42%] rounded-xl overflow-hidden pointer-events-none opacity-55"
+                  className="studio-reflection hidden sm:block absolute left-0 right-0 top-[102%] h-[42%] rounded-xl overflow-hidden pointer-events-none opacity-55 light:opacity-30"
                   aria-hidden="true"
                 >
                   <Image
@@ -264,13 +264,15 @@ export default function WorkStudio() {
           </div>
         </div>
 
-        <div className="relative z-20 max-w-340 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+          <div className="space-y-1 sm:space-y-1.5 max-w-2xl">
             <div className="font-mono-label text-accent">{currentFilm.kind}</div>
-            <h3 className="font-serif-display text-3xl sm:text-4xl leading-tight text-ink-strong">
+            <h3 className="font-serif-display text-2xl sm:text-3xl lg:text-4xl 2xl:text-5xl leading-tight text-ink-strong">
               {currentFilm.title}
             </h3>
-            <p className="text-sm sm:text-base text-ink-muted">{currentFilm.summary}</p>
+            <p className="text-xs sm:text-sm lg:text-base text-ink-muted line-clamp-2 sm:line-clamp-none">
+              {currentFilm.summary}
+            </p>
           </div>
 
           <button

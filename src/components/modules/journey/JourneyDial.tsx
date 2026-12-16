@@ -84,10 +84,10 @@ export default function JourneyDial() {
       <section
         id={SECTION_IDS.journey}
         ref={sectionRef}
-        className="relative z-60 w-full bg-blue-mid text-white-pure py-24"
+        className="relative z-60 w-full bg-surface-blue text-white-pure py-24 transition-colors duration-300"
         aria-label="Journey"
       >
-        <CurvedSectionCap fill={SECTION_COLORS.blueMid} />
+        <CurvedSectionCap fill="var(--surface-blue)" />
         <div className="max-w-340 mx-auto px-5 sm:px-10 space-y-10">
           <SectionLabel
             text="Journey"
@@ -101,7 +101,7 @@ export default function JourneyDial() {
             {JOURNEY_MILESTONES.map((m) => (
               <div
                 key={m.id}
-                className="p-6 rounded-2xl bg-blue-deep/65 border border-white/20 space-y-2"
+                className="p-6 rounded-2xl bg-surface-blue-end/80 border border-white/20 space-y-2"
               >
                 <div className="font-mono-label text-blue-light">{m.period}</div>
                 <h3 className="font-serif-display text-3xl text-white-pure">{m.title}</h3>
@@ -119,30 +119,31 @@ export default function JourneyDial() {
     <section
       id={SECTION_IDS.journey}
       ref={sectionRef}
-      className="relative z-60 w-full h-screen bg-blue-mid text-white-pure overflow-visible"
+      className="relative z-60 w-full h-screen bg-surface-blue text-white-pure overflow-visible transition-colors duration-300"
       aria-label="Journey"
     >
-      <CurvedSectionCap fill={SECTION_COLORS.blueMid} />
+      <CurvedSectionCap fill="var(--surface-blue)" />
 
       <div
         ref={stageRef}
-        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-24 pb-10 bg-linear-to-b from-blue-mid to-blue-deep origin-center will-change-transform"
+        className="relative w-full h-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-10 pt-18 sm:pt-22 lg:pt-24 pb-6 lg:pb-10 bg-linear-to-b from-surface-blue to-surface-blue-end origin-center will-change-transform transition-colors duration-300"
       >
-        <div className="relative z-20 max-w-340 w-full mx-auto space-y-3">
+        <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto space-y-2 sm:space-y-3">
           <SectionLabel
             text="Journey"
-            dotColor={SECTION_COLORS.blackInk}
+            dotColor="var(--accent-blue-bright)"
             lineColor={SECTION_COLORS.whitePure}
             className="text-white-pure/85"
           />
-          <h2 className="font-serif-display text-[clamp(2.2rem,4.4vw,3.75rem)] leading-none text-black-ink">
-            Education and <span className="italic text-white-pure">experience</span>
+          <h2 className="font-serif-display text-[clamp(1.75rem,4.4vw,3.85rem)] leading-none text-white-pure light:text-black-ink transition-colors duration-300">
+            Education and{" "}
+            <span className="italic text-blue-light light:text-white-pure">experience</span>
           </h2>
         </div>
 
-        <div className="relative z-20 flex-1 max-w-340 w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="relative z-20 flex-1 max-w-340 2xl:max-w-400 w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-6 flex items-center justify-center">
-            <div className="relative w-67.5 h-67.5 sm:w-97.5 sm:h-97.5 md:w-110 md:h-110">
+            <div className="relative w-48 h-48 sm:w-68 sm:h-68 md:w-84 md:h-84 lg:w-108 lg:h-108 2xl:w-124 2xl:h-124">
               <svg viewBox="0 0 460 460" className="w-full h-full overflow-visible">
                 <circle
                   cx="230"
@@ -240,25 +241,25 @@ export default function JourneyDial() {
               </svg>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="font-serif-display tabular-nums-display text-5xl sm:text-7xl leading-none text-white-pure drop-shadow-sm">
+                <span className="font-serif-display tabular-nums-display text-3xl sm:text-5xl lg:text-7xl leading-none text-white-pure drop-shadow-sm">
                   {current.displayYear}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-5 max-w-xl mx-auto lg:mx-0">
-            <div className="font-mono-label text-blue-light">{current.period}</div>
+          <div className="lg:col-span-6 space-y-2.5 sm:space-y-4 lg:space-y-5 max-w-xl mx-auto lg:mx-0">
+            <div className="font-mono-label text-[10px]! sm:text-[11px]! text-blue-light">{current.period}</div>
 
-            <h3 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-white-pure transition-all duration-300">
+            <h3 className="font-serif-display text-2xl sm:text-4xl lg:text-5xl xl:text-6xl leading-[1.04] text-white-pure transition-all duration-300">
               {current.title}
             </h3>
 
-            <div className="font-mono-label text-black-ink bg-white-pure/90 inline-block px-3 py-1.5 rounded-full">
+            <div className="font-mono-label text-[9.5px]! sm:text-[11px]! text-black-ink bg-white-pure/90 inline-block px-3 py-1 sm:py-1.5 rounded-full">
               {current.place}
             </div>
 
-            <p className="text-base sm:text-lg text-white-text/95 leading-[1.6] pt-1">
+            <p className="text-xs sm:text-base lg:text-lg text-white-text/95 leading-[1.55] sm:leading-[1.6] pt-0.5 sm:pt-1">
               {current.summary}
             </p>
 
