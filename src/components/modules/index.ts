@@ -1,0 +1,9 @@
+export { Contact } from "./contact";
+export { CoreProjects } from "./core-projects";
+export { Hero } from "./hero";
+export { JourneyDial } from "./journey";
+export { Navigation } from "./navigation";
+export { Recognition } from "./recognition";
+export { SkillsPhysics } from "./skills";
+export { WhyDoorAbout } from "./why-door";
+export { WorkStudio } from "./work-studio";

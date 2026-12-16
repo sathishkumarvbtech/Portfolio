@@ -1,0 +1,195 @@
+"use client";
+
+import type { CoreProject } from "@/types";
+
+interface BrowserMockWindowProps {
+  project: CoreProject;
+  beatIndex: number;
+}
+
+/**
+ * White browser window (monochrome/blue dots, URL pill) with a live product mock
+ * that progressively builds itself to match each beat (0 -> problem, 1 -> built, 2 -> result).
+ */
+export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWindowProps) {
+  return (
+    <div className="relative rounded-2xl bg-white-pure text-black-ink shadow-[0_32px_80px_rgba(0,0,0,0.65)] overflow-hidden">
+      <div className="px-4 py-3 bg-white-text border-b border-black-ink/10 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="w-2.5 h-2.5 rounded-full bg-black-ink/30" />
+          <span className="w-2.5 h-2.5 rounded-full bg-black-ink/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-blue-mid" />
+        </div>
+        <div className="px-3.5 py-1 rounded-full bg-white-pure border border-black-ink/10 font-mono text-[10px] text-black-ink/70 truncate max-w-60">
+          {project.urlPill}
+        </div>
+        <span className="font-mono text-[9px] uppercase tracking-widest text-blue-deep">
+          LIVE MOCK
+        </span>
+      </div>
+
+      <div className="p-3.5 sm:p-6 min-h-38.75 sm:min-h-72.5 flex flex-col justify-between gap-2.5 sm:gap-4 bg-white-pure">
+        {project.mockType === "lms" && (
+          <>
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-blue-deep">
+                  Course Pipeline
+                </div>
+                <div className="font-serif-display text-xl sm:text-2xl text-black-ink">
+                  {beatIndex === 0
+                    ? "Async Module Queue"
+                    : beatIndex === 1
+                    ? "TanStack Query Hydration"
+                    : "Synced Learner Progress"}
+                </div>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-black-ink text-white-pure font-mono text-[10px]">
+                {beatIndex === 0 ? "PENDING" : beatIndex === 1 ? "CACHING" : "LIVE SYNC"}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5">
+              {["Module 01", "Module 02", "Module 03"].map((mod, i) => {
+                const filled =
+                  beatIndex === 2 || (beatIndex === 1 && i <= 1) || (beatIndex === 0 && i === 0);
+                return (
+                  <div
+                    key={mod}
+                    className={`p-3 rounded-xl border transition-all duration-500 ${
+                      filled
+                        ? "bg-blue-light/25 border-blue-mid"
+                        : "bg-white-text border-black-ink/10"
+                    }`}
+                  >
+                    <div className="font-mono text-[9px] text-black-ink/60">{mod}</div>
+                    <div className="mt-2 h-1.5 w-full rounded-full bg-black-ink/10 overflow-hidden">
+                      <div
+                        className="h-full bg-blue-deep transition-all duration-500"
+                        style={{ width: filled ? "100%" : "28%" }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-black-ink text-white-text flex items-center justify-between transition-all duration-500">
+              <span className="font-mono text-[10px] text-blue-main">
+                {beatIndex === 0
+                  ? "Waiting on RESTful module state..."
+                  : beatIndex === 1
+                  ? "Optimistic UI + Query invalidation active"
+                  : "Concurrent module states synchronized"}
+              </span>
+              <span className="font-serif-display text-lg text-white-pure">
+                {beatIndex === 0 ? "32%" : beatIndex === 1 ? "74%" : "100%"}
+              </span>
+            </div>
+          </>
+        )}
+
+        {project.mockType === "myledger" && (
+          <>
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-blue-deep">
+                  Permission & Schema Matrix
+                </div>
+                <div className="font-serif-display text-xl sm:text-2xl text-black-ink">
+                  {beatIndex === 0
+                    ? "Unchecked Form Actions"
+                    : beatIndex === 1
+                    ? "RBAC + Formik & Yup Guard"
+                    : "~40% Validation Error Cut"}
+                </div>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-blue-deep text-white-pure font-mono text-[10px]">
+                RBAC
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              {[
+                { role: "Admin", access: "Full Financial Governance" },
+                { role: "Reporting", access: "Read-Only Audit Views" },
+                { role: "Employee", access: "Scoped Ledger Actions" },
+              ].map((row, idx) => (
+                <div
+                  key={row.role}
+                  className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between transition-all duration-500 ${
+                    beatIndex >= 1
+                      ? "bg-white-text border-blue-mid/45"
+                      : "bg-white-text border-black-ink/10"
+                  }`}
+                >
+                  <div>
+                    <span className="font-mono text-[10px] font-bold text-black-ink">
+                      {row.role}
+                    </span>
+                    <span className="block text-xs text-black-ink/65">{row.access}</span>
+                  </div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full font-mono text-[9px] transition-colors duration-300 ${
+                      beatIndex >= 1 || idx === 0
+                        ? "bg-black-ink text-white-pure"
+                        : "bg-black-ink/10 text-black-ink/60"
+                    }`}
+                  >
+                    {beatIndex === 0 ? "PENDING" : beatIndex === 1 ? "SCHEMA OK" : "GUARDED"}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {project.mockType === "cloud" && (
+          <>
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-blue-deep">
+                  Multi-Tenant Cloud Edge
+                </div>
+                <div className="font-serif-display text-xl sm:text-2xl text-black-ink">
+                  {beatIndex === 0
+                    ? "High-Concurrency Load"
+                    : beatIndex === 1
+                    ? "Hybrid SSR/SSG + Caching"
+                    : "50,000+ MAU · ~35% Faster"}
+                </div>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-black-ink text-white-pure font-mono text-[10px]">
+                {beatIndex === 2 ? "OPTIMIZED" : "SSR/SSG"}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3.5 rounded-xl bg-white-text border border-black-ink/10">
+                <div className="font-mono text-[9px] text-black-ink/55">PAGE LOAD REDUCTION</div>
+                <div className="font-serif-display text-3xl text-blue-deep mt-1">
+                  {beatIndex === 0 ? "Baseline" : beatIndex === 1 ? "~22%" : "~35%"}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-white-text border border-black-ink/10">
+                <div className="font-mono text-[9px] text-black-ink/55">API LATENCY CUT</div>
+                <div className="font-serif-display text-3xl text-black-ink mt-1">
+                  {beatIndex === 0 ? "Queue" : beatIndex === 1 ? "Caching" : "~30%"}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-3.5 py-2.5 rounded-xl bg-blue-light/30 border border-blue-mid/50 flex items-center justify-between">
+              <span className="font-mono text-[10px] text-black-ink">
+                Super Admin · Bank Admin · Merchant
+              </span>
+              <span className="font-mono text-[10px] font-bold text-blue-deep">
+                {beatIndex === 2 ? "JSON-LD + CWV" : "PROTECTED"}
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

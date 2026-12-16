@@ -1,26 +1,42 @@
 "use client";
 
-import Navigation from "./Navigation";
-import Hero from "./hero/Hero";
-import About from "./sections/About";
-import Skills from "./sections/Skills";
-import Work from "./sections/Work";
-import Experience from "./sections/Experience";
-import Achievements from "./sections/Achievements";
-import Contact from "./sections/Contact";
-import RevealObserver from "./ui/RevealObserver";
+import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  Contact,
+  CoreProjects,
+  Hero,
+  JourneyDial,
+  Navigation,
+  Recognition,
+  SkillsPhysics,
+  WhyDoorAbout,
+  WorkStudio,
+} from "./modules";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  useEffect(() => {
+    const t1 = setTimeout(() => ScrollTrigger.refresh(), 80);
+    const t2 = setTimeout(() => ScrollTrigger.refresh(), 350);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
   return (
-    <main className="relative min-h-screen bg-(--paper) text-(--ink) transition-colors duration-300 selection:bg-(--ink) selection:text-(--paper)">
-      <RevealObserver />
+    <main className="relative w-full bg-black-page text-white-text">
       <Navigation />
       <Hero />
-      <About />
-      <Skills />
-      <Work />
-      <Experience />
-      <Achievements />
+      <WhyDoorAbout />
+      <WorkStudio />
+      <CoreProjects />
+      <SkillsPhysics />
+      <JourneyDial />
+      <Recognition />
       <Contact />
     </main>
   );
