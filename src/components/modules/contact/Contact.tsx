@@ -7,7 +7,8 @@ import { CurvedSectionCap, SectionLabel } from "@/components/common";
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
-  const [localTime, setLocalTime] = useState("--:--:--");
+  const [regionLabel, setRegionLabel] = useState(PROFILE.timeLabel);
+  const [localDateTime, setLocalDateTime] = useState("--");
   const [currentYear, setCurrentYear] = useState(2026);
 
   useEffect(() => {
@@ -15,16 +16,26 @@ export default function Contact() {
       const now = new Date();
       setCurrentYear(now.getFullYear());
       try {
-        const formatted = new Intl.DateTimeFormat("en-GB", {
-          timeZone: PROFILE.timeZone,
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const city = tz ? tz.split("/").pop()?.replace(/_/g, " ") : "";
+        const dateStr = new Intl.DateTimeFormat(undefined, {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }).format(now);
+        const timeStr = new Intl.DateTimeFormat(undefined, {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-          hour12: false,
+          timeZoneName: "short",
         }).format(now);
-        setLocalTime(formatted);
+
+        setRegionLabel(city || PROFILE.timeLabel);
+        setLocalDateTime(`${dateStr} · ${timeStr}`);
       } catch {
-        setLocalTime(now.toLocaleTimeString());
+        setRegionLabel(PROFILE.timeLabel);
+        setLocalDateTime(`${now.toLocaleDateString()} · ${now.toLocaleTimeString()}`);
       }
     };
 
@@ -131,8 +142,8 @@ export default function Contact() {
         <div className="tabular-nums-display">
           © {currentYear} <span className="normal-case">{PROFILE.name}</span>
         </div>
-        <div className="tabular-nums-display">
-          {PROFILE.timeLabel} · {localTime}
+        <div className="tabular-nums-display text-center">
+          {regionLabel} · {localDateTime}
         </div>
         <button
           type="button"
