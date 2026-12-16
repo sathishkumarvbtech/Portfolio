@@ -196,7 +196,7 @@ export default function CoreProjects() {
                   <div className="lg:col-span-6 order-2 lg:order-1 space-y-2 sm:space-y-3.5 lg:space-y-4">
                     <div className="font-mono-label text-[10px]! sm:text-[11px]! text-accent">{proj.kind}</div>
 
-                    <h3 className="font-serif-display text-[clamp(1.65rem,4.5vw,5.25rem)] leading-[0.95] tracking-[-0.025em] text-gradient-blue">
+                    <h3 className="font-serif-display text-[clamp(1.65rem,4.5vw,5.25rem)] leading-[0.95] tracking-tight text-gradient-blue">
                       {proj.title}
                     </h3>
 
@@ -242,7 +242,7 @@ export default function CoreProjects() {
 
                   <div className="lg:col-span-6 order-1 lg:order-2 relative">
                     <div
-                      className="absolute -inset-6 rounded-3xl bg-blue-mid/25 blur-[64px] pointer-events-none"
+                      className="absolute -inset-6 rounded-3xl bg-blue-mid/25 blur-3xl pointer-events-none"
                       aria-hidden="true"
                     />
                     <BrowserMockWindow project={proj} beatIndex={beatToShow} />
