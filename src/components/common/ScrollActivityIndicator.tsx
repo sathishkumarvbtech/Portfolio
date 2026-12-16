@@ -54,7 +54,7 @@ export default function ScrollActivityIndicator() {
         {/* Moving active dot ring */}
         <span
           aria-hidden="true"
-          className="absolute top-2 left-1/2 w-3.5 h-[18px] rounded-full border border-accent/85 bg-accent/15 transition-transform duration-300 ease-out pointer-events-none"
+          className="absolute top-2 left-1/2 w-3.5 h-4.5 rounded-full border border-accent/85 bg-accent/15 transition-transform duration-300 ease-out pointer-events-none"
           style={{ transform: `translate3d(-50%, ${activeIndex * DOT_STEP_PX}px, 0)` }}
         />
 
@@ -66,7 +66,7 @@ export default function ScrollActivityIndicator() {
               type="button"
               onClick={() => scrollToSection(sec.sectionSelector, sec.progressOffset)}
               aria-label={`Jump to ${sec.label}`}
-              className="group relative flex items-center justify-center w-4 h-[18px] cursor-pointer"
+              className="group relative flex items-center justify-center w-4 h-4.5 cursor-pointer"
             >
               <span
                 className={`hidden sm:block absolute right-6 px-2 py-0.5 rounded-full bg-nav-bg/95 border border-border-token font-mono-label text-[9px]! tracking-[0.14em]! whitespace-nowrap pointer-events-none transition-opacity duration-200 opacity-0 group-hover:opacity-100 ${
