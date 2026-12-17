@@ -133,14 +133,20 @@ export default function Hero() {
                     {PROFILE.roleLine2}
                   </span>
                 </span>
+                <span className="hero-title-line block text-xl sm:text-2xl mt-1">| MERN &amp; Python Fast API</span>
               </h1>
 
-              <div className="hero-cta-pill pt-0.5 md:pt-1">
+              <div className="hero-cta-pill flex flex-wrap items-center gap-2 pt-0.5 md:pt-1">
                 <PillButton
-                  label="See my work"
+                  label="View Case Studies"
+                  size="md"
                   arrowTone="ink"
-                  onClick={() => scrollToSection(`#${SECTION_IDS.work}`, 0.06)}
+                  onClick={() => scrollToSection(`#${SECTION_IDS.coreProjects}`, 0.06)}
                 />
+                <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer"
+                  className="rounded-full border border-current px-3 py-2 font-serif-display text-sm sm:text-lg hover:text-accent">
+                  View Résumé
+                </a>
               </div>
             </div>
 

@@ -4,14 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CORE_PROJECTS, SECTION_IDS } from "@/constants";
-import type { CoreProject } from "@/types";
+import ProjectActions from "./ProjectActions";
 import { useHorizontalSwipe, usePrefersReducedMotion, useSinkOnNextSection } from "@/hooks";
 import { getScrubLag, scrollToY } from "@/utils";
 import {
   CurvedSectionCap,
-  PillButton,
   SectionLabel,
-  VideoLightbox,
 } from "@/components/common";
 import BrowserMockWindow from "./BrowserMockWindow";
 
@@ -25,7 +23,6 @@ export default function CoreProjects() {
 
   const [activeProject, setActiveProject] = useState(0);
   const [activeBeat, setActiveBeat] = useState(0);
-  const [previewProject, setPreviewProject] = useState<CoreProject | null>(null);
 
   const reducedMotion = usePrefersReducedMotion();
 
@@ -113,11 +110,11 @@ export default function CoreProjects() {
         id={SECTION_IDS.coreProjects}
         ref={sectionRef}
         className="relative z-40 w-full bg-surface text-ink py-24 transition-colors duration-300"
-        aria-label="Core projects"
+        aria-label="Case studies"
       >
         <CurvedSectionCap fill="var(--surface-primary)" />
         <div className="max-w-340 mx-auto px-5 sm:px-10 space-y-20">
-          <SectionLabel text="Core projects" />
+          <SectionLabel text="Case studies" />
           {CORE_PROJECTS.map((proj) => (
             <div
               key={proj.id}
@@ -140,6 +137,7 @@ export default function CoreProjects() {
                 <div className="font-mono-label text-ink-muted">
                   {proj.stack.join(" · ")}
                 </div>
+                <ProjectActions project={proj} />
               </div>
               <div className="lg:col-span-6 order-1 lg:order-2">
                 <BrowserMockWindow project={proj} beatIndex={2} />
@@ -156,7 +154,7 @@ export default function CoreProjects() {
       id={SECTION_IDS.coreProjects}
       ref={sectionRef}
       className="relative z-40 w-full h-dvh bg-surface text-ink overflow-visible transition-colors duration-300"
-      aria-label="Core projects"
+      aria-label="Case studies"
     >
       <CurvedSectionCap fill="var(--surface-primary)" />
 
@@ -166,7 +164,7 @@ export default function CoreProjects() {
       >
         <div className="relative z-20 max-w-340 2xl:max-w-400 w-full mx-auto flex items-center justify-between gap-4 shrink-0">
           <div className="flex-1 max-w-md">
-            <SectionLabel text="Core projects" />
+            <SectionLabel text="Case studies" />
           </div>
           <div className="font-serif-display tabular-nums-display text-2xl sm:text-4xl lg:text-5xl leading-none text-ink-strong">
             <span>{currentProject.index}</span>
@@ -187,6 +185,7 @@ export default function CoreProjects() {
             return (
               <div
                 key={proj.id}
+                inert={!isCurrent}
                 ref={(el) => {
                   projectRefs.current[pIdx] = el;
                 }}
@@ -208,7 +207,7 @@ export default function CoreProjects() {
                       <div className="font-mono-label text-[10px]! sm:text-[11px]! text-ink-muted">
                         {currentBeat.label}
                       </div>
-                      <p className="text-xs sm:text-base lg:text-[18px] leading-[1.52] sm:leading-[1.58] text-ink/95 transition-opacity duration-300 line-clamp-3 sm:line-clamp-none">
+                      <p className="text-xs sm:text-base lg:text-[18px] leading-[1.52] sm:leading-[1.58] text-ink/95 transition-opacity duration-300 ">
                         {currentBeat.text}
                       </p>
 
@@ -230,14 +229,7 @@ export default function CoreProjects() {
                       {proj.stack.join(" · ")}
                     </div>
 
-                    <div className="pt-0.5">
-                      <PillButton
-                        label="Inspect live preview"
-                        arrowTone="blue"
-                        size="md"
-                        onClick={() => setPreviewProject(proj)}
-                      />
-                    </div>
+                    <ProjectActions project={proj} />
                   </div>
 
                   <div className="lg:col-span-6 order-1 lg:order-2 relative">
@@ -260,6 +252,7 @@ export default function CoreProjects() {
               <button
                 key={proj.id}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => jumpToProject(idx)}
                 className={`inline-flex items-center gap-2 font-mono-label transition-colors cursor-pointer ${
                   isActive ? "text-ink-strong" : "text-ink-muted hover:text-ink"
@@ -275,15 +268,6 @@ export default function CoreProjects() {
         </div>
       </div>
 
-      {previewProject && (
-        <VideoLightbox
-          kind={previewProject.kind}
-          title={previewProject.title}
-          videoSrc={previewProject.video}
-          posterSrc={previewProject.poster}
-          onClose={() => setPreviewProject(null)}
-        />
-      )}
     </section>
   );
 }

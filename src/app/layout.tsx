@@ -9,18 +9,18 @@ import "./globals.css";
 import { ScrollProvider, ThemeProvider } from "@/utils";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sathishkumarv.dev"),
+  metadataBase: new URL("https://www.sathishkumarv.dev"),
   alternates: {
     canonical: "/",
   },
   title: {
-    default: "Sathishkumar V — Senior Software Engineer & Software Development Services",
+    default: "Sathishkumar V — Senior Software Developer | MERN & Python Fast API",
     template: "%s | Sathishkumar V",
   },
   applicationName: "Sathishkumar V Portfolio & Software Services",
   description:
     "Senior Software Engineer delivering full-stack software engineering & development services: custom web apps, business websites, Next.js, React.js, TypeScript, Node.js, Express.js, NestJS, Python, FastAPI APIs, MongoDB, MySQL, DSA, Agentic AI, and DevOps CI/CD.",
-  authors: [{ name: "Sathishkumar V", url: "https://sathishkumarv.dev" }],
+  authors: [{ name: "Sathishkumar V", url: "https://www.sathishkumarv.dev" }],
   creator: "Sathishkumar V",
   publisher: "Sathishkumar V",
   category: "Software Engineering & Development Services",
@@ -60,10 +60,10 @@ export const metadata: Metadata = {
     "Hire Senior Software Engineer",
   ],
   openGraph: {
-    title: "Sathishkumar V — Senior Software Engineer & Software Development Services",
+    title: "Sathishkumar V — Senior Software Developer | MERN & Python Fast API",
     description:
       "Hiring & freelance software development services: Next.js & React web applications, websites, NestJS & FastAPI APIs, MongoDB/MySQL, DSA, Agentic AI, and DevOps.",
-    url: "https://sathishkumarv.dev",
+    url: "https://www.sathishkumarv.dev",
     siteName: "Sathishkumar V",
     images: [
       {
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sathishkumar V — Senior Software Engineer & Software Development Services",
+    title: "Sathishkumar V — Senior Software Developer | MERN & Python Fast API",
     description:
       "Full-stack engineering, custom web apps, websites, NestJS & FastAPI APIs, Agentic AI, and DevOps services.",
     images: ["/og.jpg"],
@@ -100,18 +100,18 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://sathishkumarv.dev/#website",
-      url: "https://sathishkumarv.dev",
-      name: "Sathishkumar V — Senior Software Engineer & Software Development Services",
+      "@id": "https://www.sathishkumarv.dev/#website",
+      url: "https://www.sathishkumarv.dev",
+      name: "Sathishkumar V — Senior Software Developer | MERN & Python Fast API",
       description:
         "Portfolio and software engineering service offerings for full-time hiring teams and freelance clients globally.",
     },
     {
       "@type": "Person",
-      "@id": "https://sathishkumarv.dev/#person",
+      "@id": "https://www.sathishkumarv.dev/#person",
       name: "Sathishkumar V",
-      url: "https://sathishkumarv.dev",
-      image: "https://sathishkumarv.dev/og.jpg",
+      url: "https://www.sathishkumarv.dev",
+      image: "https://www.sathishkumarv.dev/og.jpg",
       email: "mailto:contact@sathishkumarv.dev",
       jobTitle: "Senior Software Engineer",
       worksFor: {
@@ -147,12 +147,12 @@ const JSON_LD = {
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://sathishkumarv.dev/#service",
+      "@id": "https://www.sathishkumarv.dev/#service",
       name: "Sathishkumar V — Software Engineering & Development Services",
-      url: "https://sathishkumarv.dev",
-      image: "https://sathishkumarv.dev/og.jpg",
+      url: "https://www.sathishkumarv.dev",
+      image: "https://www.sathishkumarv.dev/og.jpg",
       email: "contact@sathishkumarv.dev",
-      provider: { "@id": "https://sathishkumarv.dev/#person" },
+      provider: { "@id": "https://www.sathishkumarv.dev/#person" },
       serviceType: [
         "Software Engineering Services",
         "Custom Web Application Development",

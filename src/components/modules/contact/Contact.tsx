@@ -6,7 +6,7 @@ import { scrollToTop } from "@/utils";
 import { CurvedSectionCap, SectionLabel } from "@/components/common";
 
 export default function Contact() {
-  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState("");
   const [regionLabel, setRegionLabel] = useState(PROFILE.timeLabel);
   const [localDateTime, setLocalDateTime] = useState("--");
   const [currentYear, setCurrentYear] = useState(2026);
@@ -44,15 +44,21 @@ export default function Contact() {
     return () => clearInterval(timer);
   }, []);
 
-  const copyEmail = async (email: string) => {
+  const copyEmail = async () => {
+    setCopyStatus("");
     try {
-      await navigator.clipboard.writeText(email);
-      setCopiedEmail(email);
-      setTimeout(() => setCopiedEmail(null), 2600);
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopyStatus("Copied");
     } catch {
-      window.location.href = `mailto:${email}`;
+      setCopyStatus("Copy failed. Select the email address to copy it manually.");
     }
   };
+
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timer = setTimeout(() => setCopyStatus(""), 3500);
+    return () => clearTimeout(timer);
+  }, [copyStatus]);
 
   return (
     <section
@@ -62,7 +68,17 @@ export default function Contact() {
     >
       <CurvedSectionCap fill="var(--surface-primary)" />
 
-      <div />
+      <section aria-labelledby="services" className="mx-auto max-w-4xl text-center space-y-4">
+        <h2 id="services" className="font-serif-display text-4xl sm:text-6xl text-accent">Freelance Services</h2>
+        <p className="text-ink-muted max-w-xl mx-auto">
+          Available for freelance projects worldwide. I build with MERN or pair React/Next.js with Python/FastAPI.
+        </p>
+        <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+          {["Web apps", "Dashboards", "Business websites", "API integrations"].map(service => (
+            <li key={service} className="border-y border-border-token py-4">{service}</li>
+          ))}
+        </ul>
+      </section>
 
       <div className="relative z-10 max-w-3xl 2xl:max-w-4xl mx-auto text-center space-y-5 sm:space-y-7 py-8 sm:py-12">
         <div className="flex justify-center">
@@ -77,41 +93,17 @@ export default function Contact() {
         </h2>
 
         <p className="text-xs sm:text-sm md:text-base text-ink-muted max-w-xl mx-auto leading-relaxed">
-          Open to Senior Software Engineer roles and freelance client projects—building custom web
-          applications, websites, Node/Express/NestJS &amp; Python/FastAPI APIs, Agentic AI
-          automation, and DevOps delivery.
+          Hiring a senior developer? Send the role description or tell me what you need built.
         </p>
 
-        <div className="pt-1 flex flex-col items-center gap-3 w-full">
-          <button
-            type="button"
-            onClick={() => copyEmail(PROFILE.email)}
-            className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-7 py-3 sm:py-4 rounded-full bg-ink-strong text-surface font-sans-body font-medium text-xs sm:text-base lg:text-lg max-w-full shadow-[0_14px_40px_rgba(132,175,229,0.2)] hover:bg-accent hover:text-white-pure transition-colors cursor-pointer"
-          >
-            <span className="truncate">{PROFILE.email}</span>
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-surface text-ink-strong shrink-0">
-              {copiedEmail === PROFILE.email ? "Copied" : "Copy"}
-            </span>
+        <div className="flex flex-col items-center gap-2">
+          <a href={`mailto:${PROFILE.email}`} className="px-5 py-3 rounded-full bg-ink-strong text-surface hover:bg-accent">
+            {PROFILE.email}
+          </a>
+          <button type="button" onClick={copyEmail} className="cursor-pointer py-2 text-accent underline underline-offset-4">
+            Copy Email
           </button>
-
-          <button
-            type="button"
-            onClick={() => copyEmail(PROFILE.secondaryEmail)}
-            className="font-mono-label normal-case tracking-wider text-ink-muted hover:text-accent transition-colors cursor-pointer"
-          >
-            DIRECT: {PROFILE.secondaryEmail}{" "}
-            {copiedEmail === PROFILE.secondaryEmail ? "· COPIED" : ""}
-          </button>
-
-          <div
-            role="status"
-            aria-live="polite"
-            className={`font-mono-label text-accent transition-opacity duration-300 ${
-              copiedEmail ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            Email copied to clipboard
-          </div>
+          <span role="status" className="min-h-5 text-sm">{copyStatus}</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 pt-1">

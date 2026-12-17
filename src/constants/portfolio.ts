@@ -14,7 +14,7 @@ export const PROFILE: ProfileData = {
   name: "Sathishkumar V",
   wordmark: "Sathishkumar",
   roleLine1: "Senior Software",
-  roleLine2: "Engineer",
+  roleLine2: "Developer",
   email: "contact@sathishkumarv.dev",
   secondaryEmail: "sathishkumarvbtech@gmail.com",
   linkedin: "https://linkedin.com/in/sathishkumar-v-5537b8148",
@@ -22,10 +22,10 @@ export const PROFILE: ProfileData = {
   location: "Global · Dubai, UAE",
   timeZone: "Asia/Dubai",
   timeLabel: "Global · Dubai, UAE",
-  quoteStart: "Engineering scalable web apps, websites & APIs, ",
-  quoteHighlight1: "built for hiring teams",
+  quoteStart: "I build ",
+  quoteHighlight1: "cloud portals, learning platforms",
   quoteMid: " and ",
-  quoteHighlight2: "freelance product delivery.",
+  quoteHighlight2: "financial dashboards.",
 };
 
 export const WHY_COUNTERS: CounterMetric[] = [
@@ -43,7 +43,7 @@ export const WHY_COUNTERS: CounterMetric[] = [
     target: 50,
     decimals: 0,
     suffix: "K+",
-    caption: "Monthly active users scaled",
+    caption: "Monthly users at Cloudrevel",
   },
   {
     id: "load",
@@ -51,7 +51,7 @@ export const WHY_COUNTERS: CounterMetric[] = [
     target: 35,
     decimals: 0,
     suffix: "%",
-    caption: "Faster production page loads",
+    caption: "Approx. load time reduction at Cloudrevel",
   },
   {
     id: "cgpa",
@@ -83,34 +83,34 @@ export const ABOUT_FACTS: AboutFact[] = [
 
 export const WORK_FILMS: WorkFilm[] = [
   {
-    id: "work-01",
+    id: "work-03",
     index: "01",
+    kind: "Enterprise Cloud Portals",
+    title: "Cloud Portals",
+    summary: "Cloudgate needed fast enterprise portals. I built Next.js interfaces and optimized bundles for sub-second rendering.",
+    desktopVideo: "/projects/work-03.mp4",
+    mobileVideo: "/projects/work-03-mobile.mp4",
+    poster: "/projects/work-03.webp",
+  },
+  {
+    id: "work-01",
+    index: "02",
     kind: "Learning Management System",
-    title: "LMS for My Learn",
-    summary: "Interactive LMS with asynchronous course modules, real-time state tracking, and RESTful APIs.",
+    title: "My Learn",
+    summary: "Learners needed to study at their own pace. I built course modules and APIs that keep progress up to date.",
     desktopVideo: "/projects/work-01.mp4",
     mobileVideo: "/projects/work-01-mobile.mp4",
     poster: "/projects/work-01.webp",
   },
   {
     id: "work-02",
-    index: "02",
+    index: "03",
     kind: "Enterprise Financial Platform",
-    title: "MyLedger Enterprise",
-    summary: "Role-based permission tiers and Formik + Yup schema validation reducing form errors by ~40%.",
+    title: "MyLedger",
+    summary: "To protect financial data, I built role checks and validated forms. User validation errors fell by ~40%.",
     desktopVideo: "/projects/work-02.mp4",
     mobileVideo: "/projects/work-02-mobile.mp4",
     poster: "/projects/work-02.webp",
-  },
-  {
-    id: "work-03",
-    index: "03",
-    kind: "Enterprise Cloud Portals",
-    title: "Cloudgate Host Solution",
-    summary: "Mission-critical Next.js, React & TypeScript portals delivering sub-second global rendering.",
-    desktopVideo: "/projects/work-03.mp4",
-    mobileVideo: "/projects/work-03-mobile.mp4",
-    poster: "/projects/work-03.webp",
   },
   {
     id: "work-04",
@@ -137,7 +137,7 @@ export const WORK_FILMS: WorkFilm[] = [
     index: "06",
     kind: "Rendering & SEO Pipeline",
     title: "Core Web Vitals Engine",
-    summary: "Hybrid SSR/SSG, dynamic code splitting, and JSON-LD metadata cutting page loads by ~35%.",
+    summary: "At Cloudrevel, I cut page load times by ~35% with hybrid rendering, code splitting and asset caching.",
     desktopVideo: "/projects/work-06.mp4",
     mobileVideo: "/projects/work-06-mobile.mp4",
     poster: "/projects/work-06.webp",
@@ -166,24 +166,50 @@ export const WORK_FILMS: WorkFilm[] = [
 
 export const CORE_PROJECTS: CoreProject[] = [
   {
-    id: "lms-mylearn",
+    id: "cloudgate-cloudrevel",
     index: "01",
-    tabLabel: "LMS for My Learn",
-    kind: "Interactive Learning Platform",
-    title: "LMS for My Learn",
-    hook: "Asynchronous course delivery engineered with live state synchronization.",
+    tabLabel: "Cloud Portals",
+    kind: "Enterprise Cloud & RBAC Systems",
+    title: "Cloud Portals",
+    hook: "Performance and access control across two employers.",
     beats: [
       {
         label: "The problem",
-        text: "Learners needed seamless progression across asynchronous course modules without stale completion states or blocking API waits.",
+        text: "Cloudgate needed fast portals under heavy traffic. Cloudrevel needed faster pages and separate access for bank admins and merchants.",
       },
       {
         label: "What I built",
-        text: "Architected an interactive LMS using Next.js, React, TypeScript, and Ant Design backed by Node.js, Express.js, MongoDB, and TanStack Query.",
+        text: "I built Next.js portals at Cloudgate. At Cloudrevel, I built role checks and combined SSR, static generation, code splitting and asset caching.",
       },
       {
         label: "The result",
-        text: "Delivered fluid module state tracking, optimistic UI updates, and resilient RESTful API synchronization across concurrent sessions.",
+        text: "Cloudgate pages rendered in under a second. At Cloudrevel, the apps served 50K+ monthly active users and I cut page load times by ~35%.",
+      },
+    ],
+    stack: ["Next.js (SSR/SSG)", "React.js", "TypeScript", "TanStack Query", "Node.js", "MongoDB", "RBAC"],
+    urlPill: "portal.cloudgate.ae/edge",
+    poster: "/projects/work-03.webp",
+    video: "/projects/work-03.mp4",
+    mockType: "cloud",
+  },  {
+    id: "lms-mylearn",
+    index: "02",
+    tabLabel: "My Learn",
+    kind: "Interactive Learning Platform",
+    title: "My Learn",
+    hook: "Self-paced courses with progress tracking.",
+    beats: [
+      {
+        label: "The problem",
+        text: "Learners needed to see which modules they had completed when returning to a course.",
+      },
+      {
+        label: "What I built",
+        text: "I built course modules in Next.js and connected progress tracking to REST APIs using TanStack Query.",
+      },
+      {
+        label: "The result",
+        text: "Learners could see completed modules and pick up where they left off.",
       },
     ],
     stack: ["Next.js", "React.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "AntD", "TanStack Query"],
@@ -194,23 +220,23 @@ export const CORE_PROJECTS: CoreProject[] = [
   },
   {
     id: "myledger",
-    index: "02",
-    tabLabel: "MyLedger Platform",
+    index: "03",
+    tabLabel: "MyLedger",
     kind: "Enterprise Financial Platform",
     title: "MyLedger",
-    hook: "Granular role-based financial governance with zero-friction validation.",
+    hook: "Financial forms with role-based access.",
     beats: [
       {
         label: "The problem",
-        text: "Sensitive financial actions across Admin, Reporting, and Employee tiers suffered from form validation errors and complex access boundaries.",
+        text: "Teams needed to restrict access to financial data and catch input errors.",
       },
       {
         label: "What I built",
-        text: "Engineered multi-tier RBAC permission logic, route guards, and strict schema-driven validation powered by Formik and Yup on a full-stack architecture.",
+        text: "I built permissions for Admin, Reporting and Employee roles and added form validation with Formik and Yup.",
       },
       {
         label: "The result",
-        text: "Protected sensitive financial views by role and reduced user form validation errors by ~40% across enterprise workflows.",
+        text: "Each role saw only permitted financial data. User validation errors fell by ~40%.",
       },
     ],
     stack: ["Next.js", "React.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "AntD", "Formik", "Yup"],
@@ -219,33 +245,7 @@ export const CORE_PROJECTS: CoreProject[] = [
     video: "/projects/work-02.mp4",
     mockType: "myledger",
   },
-  {
-    id: "cloudgate-cloudrevel",
-    index: "03",
-    tabLabel: "Cloudgate & Cloudrevel",
-    kind: "Enterprise Cloud & RBAC Systems",
-    title: "Cloud Portals",
-    hook: "Sub-second hybrid SSR/SSG portals scaled to 50,000+ monthly active users.",
-    beats: [
-      {
-        label: "The problem",
-        text: "High-traffic multi-tenant applications required strict Super Admin, Bank Admin, and Merchant isolation alongside faster initial load performance.",
-      },
-      {
-        label: "What I built",
-        text: "Built hybrid SSR/SSG Next.js architectures with dynamic code splitting, TanStack Query caching, scalable API pipelines, and automated JSON-LD metadata.",
-      },
-      {
-        label: "The result",
-        text: "Served 50,000+ monthly active users while cutting page load times by ~35% and reducing redundant API latency by ~30%.",
-      },
-    ],
-    stack: ["Next.js (SSR/SSG)", "React.js", "TypeScript", "TanStack Query", "Node.js", "MongoDB", "RBAC"],
-    urlPill: "portal.cloudgate.ae/edge",
-    poster: "/projects/work-03.webp",
-    video: "/projects/work-03.mp4",
-    mockType: "cloud",
-  },
+
 ];
 
 export const SKILLS_BALLS: SkillBallItem[] = [
@@ -373,8 +373,8 @@ export const RECOGNITION_ACHIEVEMENTS: RecognitionAchievement[] = [
     index: "03 / 06",
     target: 35,
     suffix: "%",
-    caption: "Page load time reduction",
-    subline: "HYBRID SSR / SSG RENDERING & DYNAMIC CODE SPLITTING",
+    caption: "Approx. page load time reduction",
+    subline: "CLOUDREVEL · SSR / SSG & CODE SPLITTING",
   },
   {
     id: "ach-api",

@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://sathishkumarv.dev/sitemap.xml",
-    host: "https://sathishkumarv.dev",
+    sitemap: "https://www.sathishkumarv.dev/sitemap.xml",
+    host: "https://www.sathishkumarv.dev",
   };
 }

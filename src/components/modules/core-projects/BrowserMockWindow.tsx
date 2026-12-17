@@ -23,7 +23,7 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
           {project.urlPill}
         </div>
         <span className="font-mono text-[9px] uppercase tracking-widest text-accent">
-          LIVE MOCK
+          SIMULATION
         </span>
       </div>
 
@@ -148,14 +148,14 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-accent">
-                  Multi-Tenant Cloud Edge
+                  Cloudrevel · Role-based access
                 </div>
                 <div className="font-serif-display text-xl sm:text-2xl text-ink-strong">
                   {beatIndex === 0
                     ? "High-Concurrency Load"
                     : beatIndex === 1
                     ? "Hybrid SSR/SSG + Caching"
-                    : "50,000+ MAU · ~35% Faster"}
+                    : "50K+ monthly users"}
                 </div>
               </div>
               <span className="px-3 py-1 rounded-full bg-ink-strong text-surface font-mono text-[10px]">
@@ -167,13 +167,13 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
               <div className="p-3.5 rounded-xl bg-black-ink light:bg-white-text border border-border-token">
                 <div className="font-mono text-[9px] text-ink-muted">PAGE LOAD REDUCTION</div>
                 <div className="font-serif-display tabular-nums-display text-3xl text-accent mt-1">
-                  {beatIndex === 0 ? "Baseline" : beatIndex === 1 ? "~22%" : "~35%"}
+                  {beatIndex === 0 ? "Baseline" : beatIndex === 1 ? "Caching" : "~35%"}
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-black-ink light:bg-white-text border border-border-token">
-                <div className="font-mono text-[9px] text-ink-muted">API LATENCY CUT</div>
+                <div className="font-mono text-[9px] text-ink-muted">ACCESS</div>
                 <div className="font-serif-display tabular-nums-display text-3xl text-ink-strong mt-1">
-                  {beatIndex === 0 ? "Queue" : beatIndex === 1 ? "Caching" : "~30%"}
+                  {beatIndex === 0 ? "Roles" : beatIndex === 1 ? "Guards" : "Scoped"}
                 </div>
               </div>
             </div>
@@ -183,7 +183,7 @@ export default function BrowserMockWindow({ project, beatIndex }: BrowserMockWin
                 Super Admin · Bank Admin · Merchant
               </span>
               <span className="font-mono text-[10px] font-bold text-accent">
-                {beatIndex === 2 ? "JSON-LD + CWV" : "PROTECTED"}
+                {beatIndex === 2 ? "RBAC" : "PROTECTED"}
               </span>
             </div>
           </>
