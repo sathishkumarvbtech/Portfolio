@@ -1,0 +1,22 @@
+Subject: A shared project dashboard
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I can build a dashboard that shows the owner, deadline and latest decision for each request. Managers could filter overdue work while team members see the items awaiting their input.
+
+Proposed scope
+- Role-based dashboard and status views
+- Search, filtering and task ownership
+- API integration and activity history
+
+What we can measure together
+Time to find a status, overdue requests and completion time.
+
+Which handoff would be most useful to see in a sample dashboard?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev

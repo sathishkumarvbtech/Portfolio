@@ -1,0 +1,22 @@
+Subject: Website and CRM integration
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I can connect your website forms to your CRM so each enquiry creates or updates the correct record. The integration would check for duplicates and alert your team if a submission fails to transfer.
+
+Proposed scope
+- Documented API and field mapping
+- Validation and duplicate prevention
+- Failure alerts and retry handling
+
+What we can measure together
+Transfer success rate, duplicates and time saved.
+
+Which form provider and CRM should I include in an integration outline?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev

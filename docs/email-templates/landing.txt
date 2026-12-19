@@ -1,0 +1,22 @@
+Subject: A dedicated campaign page
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I can design a focused landing page that matches your campaign message, answers common objections and leads to a short enquiry form. Tracking form starts and submissions would help you see where visitors leave.
+
+Proposed scope
+- Campaign-specific responsive design
+- Offer, enquiry form and trust content
+- Analytics events and performance checks
+
+What we can measure together
+Form starts, completed enquiries and conversion rate.
+
+Could you share the offer you’d like the page to feature?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev

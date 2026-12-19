@@ -1,0 +1,22 @@
+Subject: React and Next.js development
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I can turn your designs into responsive React or Next.js screens connected to your existing APIs. I’d start with one frequently used view and include keyboard navigation, loading states and guidance when a search returns no results.
+
+Proposed scope
+- React.js, Next.js and TypeScript
+- Accessible forms and reusable components
+- API-connected states and responsive layouts
+
+What we can measure together
+Page responsiveness, loading time and task completion.
+
+Which screen would you like me to scope first?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev

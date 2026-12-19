@@ -1,0 +1,22 @@
+Subject: A mobile-friendly website
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I’d organise your site around the questions prospective clients ask first. Each service page would show what you offer, an example of your work and a direct way to request a quote from a phone.
+
+Proposed scope
+- Responsive website and service pages
+- Search-friendly page structure
+- Contact forms and WhatsApp links
+
+What we can measure together
+Enquiry submissions, mobile speed and visitor journeys.
+
+Which service should I feature in a proposed homepage layout?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev
