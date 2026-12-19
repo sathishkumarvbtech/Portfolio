@@ -1,0 +1,20 @@
+Subject: Website care for {{COMPANY_NAME}}
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I offer three care plans for an existing website or web app. Every plan includes scheduled health checks, content and minor UI changes, monthly progress reports, and SSL and domain expiry checks.
+
+Basic: For routine content and minor UI updates.
+Web Care: Adds checks on existing backups, compatible dependency updates, and scoped changes to existing frontend functionality.
+Care+: Also includes backend and API troubleshooting and priority scheduling.
+
+The attached quotation compares all three plans and their rates. Major features and rebuilds are quoted separately. Hosting and third-party fees are not included.
+
+Which part of your site or app would you like help maintaining first?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev

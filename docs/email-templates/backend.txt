@@ -1,0 +1,22 @@
+Subject: Backend and API development
+
+Hi {{CLIENT_NAME}},
+
+{{PROJECT_REQUIREMENT}}
+
+I can build a Node.js or Python FastAPI backend with documented endpoints and role-based permissions. For an order system, customers could access their own purchases while staff manage fulfilment across accounts.
+
+Proposed scope
+- Node.js/Express or Python FastAPI
+- Documented REST endpoints and authentication
+- Database models, validation and permissions
+
+What we can measure together
+API response time, error rate and access control coverage.
+
+Which user roles should the first version support?
+
+Sathishkumar V
+Technical Expert | Independent Freelancer
+https://sathishkumarv.dev
+contact@sathishkumarv.dev
